@@ -5,7 +5,7 @@
 
 进程调度的原则是：提高 CPU 利用率，提高系统任务吞吐量，通过减少等待时间来减少总周转时间，提高系统的总任务吞吐量；同时确保某些实时任务的响应时间。对于 IO 密集型程序，CPU 大量短执行，可以赋予更高优先级；对于 CPU 密集型程序，不能让其长时间占用 CPU，应降低其优先级并抢占 CPU。
 
-<img src="../../attach/img/os/os-proc-cpu-burst.avif" alt="" width="300">
+<img src="../../attach/img/os-proc-cpu-burst.avif" alt="" width="300">
 
 ## 进程状态
 
@@ -16,9 +16,23 @@ Linux 的进程状态划分：
 - stopped / traced(T). 停止执行。比如收到 SIGSTOP 信号进入调试断点
 - dead(X). 进程已删除
 
+```mermaid
+stateDiagram-v2
 
+    NEW --> RUNNING : fork/clone
 
-<mermaid src="charts/thread-sched-1.mmd"></mermaid>
+    RUNNING --> SLEEP_INT : wait/sleep
+    RUNNING --> SLEEP_UNINT : blocking I/O
+
+    SLEEP_INT --> RUNNING : wakeup/signal
+    SLEEP_UNINT --> RUNNING : I/O complete
+
+    RUNNING --> STOPPED : SIGSTOP
+    STOPPED --> RUNNING : SIGCONT
+
+    RUNNING --> ZOMBIE : exit
+    ZOMBIE --> DEAD : wait
+```
 
 在 Unix 系统下，有一个特殊状态被称为 Zombie（Z），指进程已经完成 `exit`，但是仍在等待父进程通过 `wait()` 系统调用读取其退出状态，因此一些进程资源未被释放。
 
@@ -172,7 +186,7 @@ EDF 的缺点是，不保证任务的**最小响应时间**，只保证 deadline
 - Q1, RR, 时间片为16ms
 - Q2, FCFS
 
-<img src="../../attach/img/os/os-multilevel-queue-scheduling.avif" alt="" width="400">
+<img src="../../attach/img/os-multilevel-queue-scheduling.avif" alt="" width="400">
 
 调度策略:
 - 新进程先进入 Q0, 若无法在 8ms 时间片完成, 进入 Q1 

@@ -1,49 +1,51 @@
-#import "@local/ypst-template:0.1.0": template, sidenote
+#import "@local/ypst-template:0.1.0": template, sidenote, definition, theorem
 
 #show: template
 
 #let bmat(..args) = $mat(delim: "[", ..args)$
-#let vmat(..args) = $mat(delim: "|", ..args)$
+#let deriv(f, x) = $frac(partial f, partial x)$
 #let vecb(x) = $upright(bold(#x))$
 
 = 标量场
 
-== 梯度（Gradient） 
+== 梯度（Gradient）
 
-*标量场* $f(x,y,z)$ 的梯度为：
+#definition(numbering: none)[
+    *标量场* $f(x,y,z)$ 的梯度为：
 
-$
-nabla f = vec(display(frac(partial f, partial x)),
-display(frac(partial f, partial y)),
-display(frac(partial f, partial z)))
-$
+    $
+    nabla f = vec(display(deriv(f, x)),
+    display(deriv(f, y)),
+    display(deriv(f, z)))
+    $
+]
 
-*梯度总指向函数增长最快的方向，模长代表该点最大的变化化率*。
+*梯度非零时指向函数增长最快的方向，模长是该点最大的方向导数*。
 
 梯度总垂直于等值面 $f(x,y,z)=c$。如果曲面由：
 
 $ f(x, y, z)=c $
 
-定义，则其法向量可以取为：
+定义，且该点梯度非零，则其法向量可以取为：
 
 $ vecb(n) = nabla f $
 
-== 全微分（一阶泰勒近似） 
+== 全微分（一阶泰勒近似）
 
 在点 $vecb(a)=(a,b)$ 处的线性近似：
 
-$ 
+$
 Delta f
 &= f(x,y) - f(a,b) \
-&approx frac(partial f, partial x) (a,b)(x-a) + frac(partial f, partial y) (a,b) (y-b) \
-&= nabla f(vecb(a)) dot (vecb(x-a)) 
+&approx deriv(f, x) (a,b)(x-a) + deriv(f, y) (a,b) (y-b) \
+&= nabla f(vecb(a)) dot (vecb(x-a))
 $
 
 记 $f(x,y)$ 的*全微分*为：
 
-$ d f = frac(partial f, partial x)d x + frac(partial f, partial y)d y $
+$ d f = deriv(f, x)d x + deriv(f, y)d y $
 
-因此，全微分是函数准确增量 $Delta f$ 的一阶近似： 
+因此，全微分是函数准确增量 $Delta f$ 的一阶近似：
 
 $ Delta f approx d f $
 
@@ -63,7 +65,7 @@ $ nabla f dot vecb(u) = | nabla f | cos theta $
 
 == Hessian Matrix
 
-标量函数 $f: RR^n -> RR^n$ 的二阶偏导数组成 Hessian：
+标量函数 $f: RR^n -> RR$ 的二阶偏导数组成 Hessian。以下为二维情形：
 
 $
 H_(f)= bmat(
@@ -73,14 +75,14 @@ $
 
 
 梯度用于寻找下降方向；而 Hessian 用于判断极值类型。
-若 Hessian 正定，函数在该点附近通常是局部极小；负定则通常是局部极大。
+对于二阶连续可微的函数，在驻点处 Hessian 正定则为严格局部极小点，负定则为严格局部极大点。
 
-== 二阶泰勒近似 
+== 二阶泰勒近似
 
 记 $vecb(h)=(x-a,y-b)^top=vecb(x-a)$
 
-$ 
-Delta f approx nabla f (a,b)dot vecb(h) + 1/2 vecb(h)^(T)H_(f)(a,b)vecb(h)  + o(norm(h^2))
+$
+Delta f = nabla f (a,b)dot vecb(h) + 1/2 vecb(h)^(T)H_(f)(a,b)vecb(h)  + o(norm(vecb(h))^2)
 $
 
 == 拉普拉斯算子
@@ -93,9 +95,9 @@ $
 
 在直角坐标系中，有：
 
-$ 
-nabla^2 f = frac(partial^(2)f, partial x^(2)) 
-  + frac(partial^(2)f, partial y^(2)) 
+$
+nabla^2 f = frac(partial^(2)f, partial x^(2))
+  + frac(partial^(2)f, partial y^(2))
   + frac(partial^(2)f, partial z^(2))
 $
 
@@ -115,7 +117,7 @@ $ vecb(r)(t)= vec(x(t), y(t), z(t)) $
 
 $ vecb(tau) (t)= frac(vecb(r) '(t), | vecb(r) '(t)|) $
 
-== Jacobian Matrix 
+== Jacobian Matrix
 
 对于向量函数：
 
@@ -148,9 +150,9 @@ $ vecb(F) = vec(F_(x), F_(y), F_(z)) $
 
 的散度为：
 
-$ 
-nabla dot vecb(F) = 
-  frac(partial F_(x), partial x) + frac(partial F_(y), partial y) + frac(partial F_(z), partial z) 
+$
+nabla dot vecb(F) =
+  deriv(F_(x), x) + deriv(F_(y), y) + deriv(F_(z), z)
 $
 
 结果是标量。
@@ -169,9 +171,9 @@ $
 
 $
 nabla times vecb(F) = bmat(
-  frac(partial F_(z), partial y) - frac(partial F_(y), partial z);; 
-  frac(partial F_(x), partial z) - frac(partial F_(z), partial x);;
-  frac(partial F_(y), partial x) - frac(partial F_(x), partial y))
+  deriv(F_(z), y) - deriv(F_(y), z);
+  deriv(F_(x), z) - deriv(F_(z), x);
+  deriv(F_(y), x) - deriv(F_(x), y))
 $
 
 它表示向量场的局部旋转趋势：
@@ -179,14 +181,12 @@ $
 * 方向表示旋转轴；
 * 大小表示旋转强度。
 
-#linebreak()
+#theorem(numbering: none)[
+    若 $f$ 二阶连续可微，则梯度场的旋度为零：
 
-梯度场的旋度为零：
+    $ nabla times (nabla f) = 0 $
 
-$ nabla times (nabla f) = 0 $
+    若向量场 $vecb(F)$ 二阶连续可微，则旋度场的散度为零：
 
-旋度场的散度为零：
-
-$ nabla dot (nabla times vecb(F)) = 0 $
-
-
+    $ nabla dot (nabla times vecb(F)) = 0 $
+]

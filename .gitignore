@@ -1,4 +1,3 @@
-# Obsidian 相关文件
 /.obsidian/
 /.vscode/
 /.agents/
@@ -25,7 +24,6 @@
 /attach/img/
 __pycache__/
 
-# 系统文件
 .DS_Store
 MACDOX_*
 Thumbs.db

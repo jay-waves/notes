@@ -1,37 +1,43 @@
-#import "@local/ypst-template:0.1.0": template
+#import "@local/ypst-template:0.1.0": template, definition, theorem
 #show: template
 
 = 数列通项的特征根
 
 $ a_n + c_1 a_(n - 1) + c_2 a_(n - 2) + dots.h.c + c_k a_(n - k) = f ( n ) $
 
-对于数列 ${ a_n }$, 常数 $c_i eq.not 0$, 每一项由前 $k$ 项推导得出. 称为 $k$ 阶线性递推方程. 如斐波那契数列 $a_(n + 1) = a_n + a_(n - 1)$ 就是二阶齐次线性方程 $a_n - a_(n - 1) - a_(n - 2) = 0$
+对于数列 ${ a_n }$, 常系数 $c_i$ 满足 $c_k != 0$, 每一项由前 $k$ 项推导得出. 称为 $k$ 阶线性递推方程. 如斐波那契数列 $a_(n + 1) = a_n + a_(n - 1)$ 就是二阶齐次线性方程 $a_n - a_(n - 1) - a_(n - 2) = 0$
+
+#let characteristic(x) = $x^k + c_1 x^(k - 1) + dots.h + c_k$
 
 对于齐次方程, 设数列通项形式为: $a_n = x^n \, x eq.not 0$, 则递推公式化为:
 
-$ F ( x ) = x^n + c_1 x^(n - 1) + dots.h.c + c_k x^(n - k) = 0 $
+$ F_n(x) = x^n + c_1 x^(n - 1) + dots.h.c + c_k x^(n - k) = 0 $
 
-即: $ F ( x ) = ( x^k + c_1 x^(k - 1) + dots.h.c + c_k ) dot.op x^(n - k) = 0 \, x eq.not 0 $
+即: $ F_n(x) = characteristic(x) dot x^(n - k) = 0 \, x eq.not 0 $
 
-$F(x)$ 为一元 $k$ 次方程, 在复数域上有 $k$ 个根, 并且 $x eq.not 0$. 如果这些根互不相同, 由范德蒙德行列式可以证明这些根是线性无关的. 但若存在重根, 即形如:
+特征多项式 $characteristic(x)$ 的次数为 $k$, 在复数域上有 $k$ 个根, 并且 $x eq.not 0$. 如果这些根互不相同, 由范德蒙德行列式可以证明由这些根得到的指数数列线性无关. 但若存在重根, 即形如:
 
-$ F ( x ) = ( x - alpha )^t G ( x ) x^(n - k) = 0 $
+$ F_n(x) = ( x - alpha )^t G ( x ) x^(n - k) = 0 $
 
-此时 $alpha$ 为 $F(x)$ 的 $t$ 重根. 对 $F(x)$ 求导: 
+此时 $alpha$ 为 特征多项式的 $t$ 重根。对 $F_n(x)$ 求导：
 
-$ F' ( x ) = ( x - alpha )^t ( G ( x ) x^(n - k) )' + t ( x - alpha )^(t - 1) G ( x ) x^(n - k) $
+$ F_n' ( x ) = ( x - alpha )^t ( G ( x ) x^(n - k) )' + t ( x - alpha )^(t - 1) G ( x ) x^(n - k) $
 
-仍有 $F' ( alpha ) = 0$, 考虑原方程形式:
+仍有 $F_n' ( alpha ) = 0$, 考虑原方程形式:
 
-$ F' ( x ) = n x^(n - 1) + c_1 ( n - 1 ) x^(n - 2) + dots.h.c + c_k ( n - k ) x^(n - k - 1) = 0 $
+$ F_n' ( x ) = n x^(n - 1) + c_1 ( n - 1 ) x^(n - 2) + dots.h.c + c_k ( n - k ) x^(n - k - 1) = 0 $
 
-$ x F' ( x ) = n x^n + c_1 ( n - 1 ) x^(n - 1) + dots.h.c + c_k ( n - k ) x^(n - k) = 0 $
+$ x F_n' ( x ) = n x^n + c_1 ( n - 1 ) x^(n - 1) + dots.h.c + c_k ( n - k ) x^(n - k) = 0 $
 
-可见 $n alpha^n$ 是原方程的解[^1]. 同理 $( alpha^n \, n alpha^n \, dots.h.c \, n^(t - 1) alpha^n )$ 也是方程的解.
+可见 $n alpha^n$ 是原方程的解#footnote[其他系数形式也可以，如 $A_n^m$。]. 同理 $( alpha^n \, n alpha^n \, dots.h.c \, n^(t - 1) alpha^n )$ 也是方程的解.
 
-[^1]: 其他系数形式也可以, 如 $A_n^m$ 也可以
+#definition(numbering: none)[
+    称 $characteristic(x) = 0$ 为该齐次线性递推的特征方程，其复根称为特征根。
+]
 
-称 $x^k + c_1 x^(k - 1) + dots.h.c + c_k = 0$ 为该齐次线性递归方程的*特征方程*, 其 $k$ 个复根称为该方程的*特征根*. 特征根的线性组合就是齐次方程的通解.
+#theorem(numbering: none)[
+    每个重数为 $t$ 的特征根 $alpha$ 对应 $alpha^n, n alpha^n, dots.h, n^(t - 1) alpha^n$。由所有特征根得到的这些数列的线性组合构成齐次通解。
+]
 
 对于非齐次方程, 其解系为齐次通解的线性组合加上非齐次特解. 若 $f(n)$ 是一个常数, 则使用 *不动点*技巧, 假设原数列是常数数列, 即 $a_n = a_(n - 1) = dots.h.c = C$, 然后代入原递推方程解出 $C$ 的值. 类似求 $a_(n + 1) = f ( a_n )$ 极限时, 令 $a_n = a_(n + 1)$. 若 $f(n)$ 不是常数, 则根据其形式凑解, 比如 $f ( n ) = C_1 q^n$, 则设特解为 $C_2 q^n$.
 
@@ -53,7 +59,7 @@ $-C_1 n + (3C_1 - C_2) = -n$
 
 $C_1 = 1,  C_2 = 3$
 
-验证一下, $a_n = n + 3$ 的确是原递推方程的解. 
+验证一下, $a_n = n + 3$ 的确是原递推方程的解.
 
 再来求出通解, 去掉非齐次项代入一个等比数列, 特征方程是
 
@@ -80,7 +86,7 @@ $a_n = (frac(1 + sqrt(5), 2))^n + (frac(1 - sqrt(5), 2))^n + n + 3$
 
 有的时候, 递推方程一眼看上去根本不是线性的, 但可以经过变换变成线性递推方程, 比较经典的是分式的形式, 比如
 
-$a_(n + 1) = frac(a_n - 1, 2 a_n - 3)$ 
+$a_(n + 1) = frac(a_n - 1, 2 a_n - 3)$
 
 我们希望把它凑成
 
@@ -99,7 +105,7 @@ $frac(- p - p^2 k_2 + k_1 p, k_2) = - 1 / 2$
 
 = 微分方程的特征根
 
-解高阶常系数微分方程的思想类似: 
+解高阶常系数微分方程的思想类似:
 
 $ F ( x ) = y^(( n )) + a_(n - 1) y^(( n - 1 )) + dots.h.c a_1 y' + a_0 y = 0 $
 

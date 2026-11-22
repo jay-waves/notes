@@ -1,5 +1,5 @@
 
-![](../attach/img/econ/pe-versus-interest-rate.webp)
+![](../attach/img/econ-pe-versus-interest-rate.webp)
 
 PE (price-to-earnings, 市盈率) , PB (price-to-book, PB, 市盈率) 
 

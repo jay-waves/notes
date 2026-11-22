@@ -6,7 +6,7 @@ which are baed on a *interest rate*.
 
 ### Yield Curve
 
-![](../../attach/img/econ/econ-yield-curve.webp)
+![](../../attach/img/econ-yield-curve.webp)
 
 ## Money Market Instruments
 
@@ -33,9 +33,16 @@ Foreign Exchange Instruments:
 
 * FX Swaps, Exchange of currencies today with a reverse exchange at a future date.
 
+### CD Rating
+
+* AAA, AA, A 信用质量高，风险程度低，评级为*投资级 (investment grade)*
+* BBB, BB, B 信用质量偏低，风险偏高，评级为*投机级 (speculative grade)* 
+* C 很差
+* D 违约
+
 ## Yield vs. Discount quote (收益率报价与贴现率报价)
 
-Yield 和 Discount rate 都是描述金融工具的回报。
+Yield (收益率) 和 Discount rate 银行折现率) 都是描述金融工具的回报，两者只是计算基准不同。
 
 Yield 以实际购买价格衡量。设本金为 $P$ ，到期价格为 $M$ (Maturity Value)
 
@@ -56,6 +63,8 @@ CD (Secondary Market) | $P_t = M / (1 + y_t \tau_r)$ | 按剩余期限和市场�
 
 现金借入方今天卖出证券、约定未来买回，以此取得有抵押融资。**抵押品 (collateral)** 的市值
 需要经过折扣 (haircut) 后决定可融资金额。
+
+融资获得 $C = (1-h)V$ ，回购支付 $C(1+r\tau)$
 
 ## Money Market Derivatives
 

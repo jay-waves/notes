@@ -10,13 +10,13 @@
 - 数据段, Data, 全局变量和静态变量
 - 堆栈段, 栈一般又编译器自动分配, 堆则由程序员动态分配.
 
-<img src="../../attach/img/os/os-process-control-block.avif" alt="" width="150">
+<img src="../../attach/img/os-process-control-block.avif" alt="" width="150">
 
 进程控制块, PCB, Process Control Block:
 
 操作系统用于存储进程相关信息的数据结构, 存放在独立内存区域. 
 
-<img src="../../attach/img/os/os-process-memory-layout.avif" alt="" width="150">
+<img src="../../attach/img/os-process-memory-layout.avif" alt="" width="150">
 
 ### 进程的创建, 终止, 唤醒, 切换, 阻塞
 
@@ -63,6 +63,13 @@ int main(void)
 
 <mermaid src="charts/thread-1.mmd"></mermaid>
 
+```mermaid
+flowchart LR
+    main((main)) --> fork((fork))
+    fork -->|Child| childExit((exit))
+    fork -->|Parent| parentExit((exit))
+```
+
 ## 线程
 
 随着 [CPU 单核频率](../../hw/computer/cache.md)接近上限 (<8GHz), 多核心并行执行越发重要, 多线程是多核并行执行的方法之一. 线程是 CPU 调度基本单元, 拥有独立的"线程 ID, 线程状态, 程序计数器 PC, 寄存器组, 栈空间", 多线程可隶属于同一进程. 线程控制块称为 TCB (thread control block).
@@ -79,7 +86,7 @@ int main(void)
 | TLS (thread local storage) | independent                 | independent |                                               |
 | os resources               | shared                      | independent | file handlers, socket handlers                                              |
 
-<img src="../../attach/img/os/os-thread-process-resource-mapping.avif" alt="" width="400">
+<img src="../../attach/img/os-thread-process-resource-mapping.avif" alt="" width="400">
 
 ### 多线程调度
 

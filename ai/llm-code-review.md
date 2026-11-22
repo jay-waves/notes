@@ -1,4 +1,6 @@
 
+Talk to me ELI5 (explain like i'm 5) by default and go deeper if i ask.
+
 ## Claude
 
 * Claude Code + Monorepo
@@ -35,8 +37,12 @@ superficial workarounds.
 ## [Mattpocock's skills](https://github.com/mattpocock/skills)
 
 1. Shared Glossary — Build a common language to reduce ambiguity and align understanding.
-2. Context Pointers & Progressive Disclosure — Load the right knowledge only when needed, keeping context focused and lightweight.
+2. Context Pointers & Progressive Disclosure — Load the right knowledge only when needed, keeping 
+    context focused and lightweight.
 3. Lessons Learned — Turn bugs and failures into reusable rules to prevent repeated mistakes.
 4. Deep Modules — Hide complex behavior behind simple interfaces to reduce system complexity.
 
+**@wait-and-what**: Stop. That last message did not land: re-pitch it.
+
+**@grill-me**: 开始之前先进行一轮一轮提问
 

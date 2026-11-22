@@ -16,22 +16,32 @@ $$1+F_{1,2}\alpha=\frac{D(0,T_1)}{D(0,T_2)}$$
 * $F_{1,2}$ 是从 $T_1$ 到 $T_2$ 的远期年化利率
 * $\alpha$ 是远期区间 $[T_1, T_2]$ 计息年分数
 
+Forward Rate 有**三种重要衍生品**：
+* FRA 短期计息。只在约定日期固定结算一次，参考期初利率 $L$，OTC 市场交易；
+    FRA 是一种零和衍生品。主要是用于对冲利率波动，而不是投机获利。
+* IRF 短期计息。每日结算 (MTM)，容易平仓和调整，在 Exchange 市场交易。
+    IRF 有流动性风险，即，中途可能价格不利变化，需要追加保证金 (Margin Call)
+* IRS 长期多次计息。
+
 ## FRA (Forward Rate Agreement, 远期利率协议)
 
 3x6FRA 是指：在三个月后开始的为期三个月的远期利率。
 * $T_0$ 是今天。锁定*合约固定利率* $K$ 
 * $T_1$ 是3个月后，传统 FRA 在此时**定盘 (fixing)** 并取得市场参考利率 $L$ ，进行现金结算 
-    (cash settlement in advance)。此时期末利差为 $N\alpha (L-K)$，但是要折现到 $T_1$ 完成交易
-* $T_2$ 是6个月后，存款结束。
+    (cash settlement in advance)。此时期末利差为 $N\alpha (L-K)$，但是要折现到 $T_1$ 完成
+    交易。这部分是 FRA 对冲的补偿，期初提前结算。
+* $T_2$ 是6个月后，存款结束，此时结算实际的借款利息。
 
 $$settlement_{T_1} = N \alpha (L-K)\cdot D(T_1, T_2) =  N \alpha \frac{L - K}{1 + L \alpha}$$
 
 Buy FRA -> pay fixed, receive floating -> expect i $\uparrow$  
 Sell FRA -> receive fixed, pay floating -> expect i $\downarrow$
 
-FRA 只在约定日期结算一次，OTC 市场；而 Futures 则是每日结算，在交易市场 (Exchange) 交易。
+### FRA Strip
 
-## SIRF (Short-term Interest Rate Futures, 短期利率期货)
+0~3M Deposit + 3x6 FRA + 6x9 FRA
+
+## SIRF ([Short-term] Interest Rate Futures, 利率期货)
 
 短期利率期货通常采用： Futures Price = 100 - Interest Rate. [^1]
 
@@ -42,7 +52,7 @@ FRA 只在约定日期结算一次，OTC 市场；而 Futures 则是每日结算
 Buy Futures -> expect Future Price $\uparrow$ -> i $\downarrow$ (effectively = sell FRA)  
 Sell Futures -> expect Future Price $\downarrow$ -> i $\uparrow$ (effectively = buy FRA)
 
-BPV (Basis point value) 就是指 1bp 所对应的价值，对应利率为 $0.01% = 10^{-4}$ 。
+BPV (Basis point value) 就是指 1bp 所对应的价值，对应利率为 $0.01\% = 10^{-4}$ 。
 假设计息比例 $\alpha$ ，名义本金 (Notional) $N$。使用简单利息 $\text{Interest} = N\alpha \times R$
 ，那么利率每上升 $1 bp$，需要额外付出的利息就是 Spot BPV。
 
@@ -50,7 +60,11 @@ BPV (Basis point value) 就是指 1bp 所对应的价值，对应利率为 $0.01
 
 $$n \approx \frac{\text{Spot BPV}}{\text{Futures BPV}}\quad \text{Spot BPV} = N \alpha \times 10^{-4}$$
 
+购买时，需要参考合约允许的最小价格变动单位，称为 tick.
+
 ## IRS (Interst rate swap, 利率互换)
+
+IRS 可以认为是多期利率互换 (FRA $\times$ N) , 和 FRA 主要区别是持续次数和覆盖时间。
 
 Swap 有两个 Legs。同币种的 IRS 一般只考虑利息不考虑本金。以收浮动、付固定为例：
 * Fixed leg 按合同固定利率 $K$ 付息 $N K \alpha_i$ 
@@ -89,6 +103,11 @@ $$
 
 这个 $K^*$ 实际隐含了市场的远期利率 (Forward Rates)，是未来各期远期利率的折现加权平均。
 
+### Old Swap
+
+已经签订了 IRS，计算当前 Swap 的价值
+
+$$V = N K_\text{old} A - PV_\text{float}$$
 
 ### IRS Flowchart
 

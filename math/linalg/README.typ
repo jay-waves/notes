@@ -5,20 +5,21 @@
 
 = 目录
 
-- `./vectors/`
-  - `./vectors/change-of-basis.typ` 空间基底变换
-  - `./vectors/direct-sums-and-proj.typ` 线性空间的直和与相交
-  - `./vectors/vector-space.typ` 内积空间
-- `./linear-systems/` 线性方程组
-- `./matrix-ops.typ`  矩阵基本运算
-- `./invertible-matrix.typ` 矩阵的逆 
-- `./othogonal-matrix.typ` 正交矩阵
-- `./equivalence.typ` 矩阵的秩，矩阵等价
-- `./jordan-matrix.typ` 
-- `./congruence.md` 矩阵相合，正定矩阵
-- `./similarity.typ` 矩阵相似
-- `./symmetric-matrix.typ` 对称矩阵与相似对角化 
-- `./eigen-values.typ` 矩阵的特征与特征多项式
+- 向量
+    - #link("https://notes.jay-waves.cn/math/linalg/vectors/change-of-basis.typ/")[空间基底变换]
+    - #link("https://notes.jay-waves.cn/math/linalg/vectors/direct-sums-and-proj.typ/")[线性空间的直和与投影]
+    - #link("https://notes.jay-waves.cn/math/linalg/vectors/vector-space.typ/")[向量空间]
+    - #link("https://notes.jay-waves.cn/math/linalg/vectors/inner-product.typ/")[内积空间]
+- #link("https://notes.jay-waves.cn/math/linalg/linear-systems/")[线性方程组]
+- #link("https://notes.jay-waves.cn/math/linalg/matrix-ops.typ/")[矩阵基本运算]
+- #link("https://notes.jay-waves.cn/math/linalg/invertible-matrix.typ/")[矩阵的逆]
+- #link("https://notes.jay-waves.cn/math/linalg/othogonal-matrix.typ/")[正交矩阵]
+- #link("https://notes.jay-waves.cn/math/linalg/equivalence.typ/")[矩阵的秩与等价]
+- #link("https://notes.jay-waves.cn/math/linalg/jordan-matrix.typ/")[若当标准形]
+- #link("https://notes.jay-waves.cn/math/linalg/congruence.typ/")[矩阵相合与正定矩阵]
+- #link("https://notes.jay-waves.cn/math/linalg/similarity.typ/")[矩阵相似]
+- #link("https://notes.jay-waves.cn/math/linalg/symmetric-matrix.typ/")[对称矩阵与相似对角化]
+- #link("https://notes.jay-waves.cn/math/linalg/eigen-values.typ/")[矩阵的特征与特征多项式]
 
 = 矩阵的关系
 
@@ -26,7 +27,7 @@
   (
     [等价（相抵）],
     [$R_(m times n) tilde.equiv R_(m times n)$],
-    [对于初等矩阵 $P,Q$，有 $B = P_1 ... P_s A Q_1 ... Q_t$],
+    [对于初等矩阵 $P_i,Q_j$，有 $B = P_1 ... P_s A Q_1 ... Q_t$],
     [相抵标准型 $E^((r))_(m times n)$],
     [秩],
   ),
@@ -34,13 +35,13 @@
     [相似],
     [$R_(n times n) tilde R_(n times n)$],
     [存在可逆矩阵 $P$，有 $B=P^(-1) A P$],
-    [相似对角矩阵 $Lambda = upright("diag")(lambda_1,...,lambda_k)$],
+    [复数域上的若当标准形],
     [特征值、秩],
   ),
   (
     [合同（相合）],
     [$R_(n times n) tilde.eq R_(n times n)$],
-    [存在可逆矩阵 $P$，有 $B=P^(top) A P$],
+    [实对称矩阵满足 $B=P^top A P$，其中 $P$ 可逆],
     [合同标准型 $Lambda = upright("diag")(1,...,1,-1,...,-1,0,...)$],
     [惯性指数、秩],
   ),
@@ -59,12 +60,12 @@
     ..rows.flatten(),
   )
 ][
-  矩阵等价，详见 #link("https://notes.jay-waves.cn/math/linalg/equivalence.typ/")[math/linalg/mat-equivalence.typ],\
-  矩阵相似，详见 #link("https://notes.jay-waves.cn/math/linalg/similarity.typ/")[math/linalg/mat-similarity.typ],\
-  矩阵合同，详见 #link("https://notes.jay-waves.cn/math/linalg/congruence.typ/")[math/lialg/mat-congruence.md]
+  矩阵等价，详见 #link("https://notes.jay-waves.cn/math/linalg/equivalence.typ/")[矩阵等价],\
+  矩阵相似，详见 #link("https://notes.jay-waves.cn/math/linalg/similarity.typ/")[矩阵相似],\
+  矩阵合同，详见 #link("https://notes.jay-waves.cn/math/linalg/congruence.typ/")[矩阵相合]
 ]
 
-#image("../../attach/img/math/mat-relation.webp", width: 60%)
+#image("../../attach/img/math-mat-relation.webp", width: 60%)
 
 
 = 参考

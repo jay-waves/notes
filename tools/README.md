@@ -52,15 +52,18 @@ Windows 系统：
 
 基础终端工具配置：
 
-* `VISUAL = 'nvim'`
-* `EDITOR = 'nvim'`
-* `PAGER = 'bat --pager=builtin'`
-* `SHELL = 'pwsh'`
+```
+export VISUAL=nvim
+export EDITOR=nvim
+PAGER='bat --pager-builtin'
+SHELL=pwsh
+```
 
 一些 TUI 程序：
 
 * [lf](https://github.com/gokcehan/lf), 命令行文件管理和浏览
 * psmux, tmux 终端多路复用
+* riff 比较简洁的 git diff 高亮器 (delta 和 bat 工作得不好)
 
 
 ## Browser Plugins

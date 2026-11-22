@@ -36,7 +36,7 @@ c^{d}\pmod{N} &\iff  \begin{cases}V_{p}\equiv c^{d}\pmod{p}\\ \\ V_{q}\equiv c^{
  &\iff \begin{cases}V_{p}\equiv (c\ \bmod p )^{d \pmod{p-1}}\pmod{p}\\ \\ V_{q}\equiv (c \bmod q)^{d\pmod{q-1}}\pmod{q}\end{cases}
 \end{align}$$
 
-2. 利用[中国剩余定理](../../../../math/numth/中国剩余定理.md)计算上述方程组
+2. 利用[中国剩余定理](../../../../math/numth/chinese-remainder.md)计算上述方程组
 
 定义: 
 
@@ -61,7 +61,7 @@ X_{q} & =p*(p^{-1}\pmod q)
 
 RSA 问题基于以下的安全性保证:
 - 知晓模数 ${} N=pq {}$, 难以求解其欧拉函数 $\varphi(N)$, 难以求出其分解 $p,q$[^2]. 即大整数素数分解难题.
-- 知晓密文 $C=M^{d}$, 难以直接开方得 $M$, 也难以求其私钥 $d$. 即[离散对数困难性难题](../../../../math/numth/欧拉定理.md).
+- 知晓密文 $C=M^{d}$, 难以直接开方得 $M$, 也难以求其私钥 $d$. 即[离散对数困难性难题](../../../../math/numth/euler-theorem.md).
 
 #### 参数选择弱点
 

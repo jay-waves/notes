@@ -13,24 +13,26 @@
 
 = 实数域椭圆曲线运算
 
-满足 Weierstrass 方程的点集称为椭圆曲线:
-$
-Y^2 = X^3 + a X + b
-$
+#definition(numbering: none)[
+    满足 Weierstrass 方程的点集称为椭圆曲线:
+    $
+    Y^2 = X^3 + a X + b
+    $
 
-也记为 #EC($a$, $b$), 其中 $4 a^3 + 37 b^2 != 0$.
-该条件保证曲线非奇异, 意味着曲线几何上无不可导尖锐点、自相交点、孤立点, 有利于定义更完备的运算性质.
+    也记为 #EC($a$, $b$), 其中 $4 a^3 + 27 b^2 != 0$.
+    该条件保证曲线非奇异, 意味着曲线几何上无不可导尖锐点、自相交点、孤立点, 有利于定义更完备的运算性质.
+]
 
 #table(
   columns: 2,
   [$y^2 = x^3 - 3x + 3$],
   [$y^2 = x^3 - 6x + 5$],
-  image("../../../attach/img/math/curve_-3_3.webp", width: 80%),
-  image("../../../attach/img/math/curve_-6_5.webp", width: 80%),
+  image("../../../attach/img/math-curve_-3_3.webp", width: 80%),
+  image("../../../attach/img/math-curve_-6_5.webp", width: 80%),
   [$y^2 = x^3$ 含不可导点],
   [$y^2 = x^3 - 3x + 2$ 含自相交点],
-  image("../../../attach/img/math/curve_0_0.webp", width: 80%),
-  image("../../../attach/img/math/curve_-3_2.webp", width: 80%),
+  image("../../../attach/img/math-curve_0_0.webp", width: 80%),
+  image("../../../attach/img/math-curve_-3_2.webp", width: 80%),
 )
 
 == 负元
@@ -59,7 +61,7 @@ $
 
 === $P != Q$ 推导
 
-#image("../../../attach/img/math/sec-crypto-ecc-point-addition.webp", width: 45%)
+#image("../../../attach/img/crypto-ecc-point-addition.webp", width: 45%)
 
 设 $P(x_1, y_1)$, $Q(x_2, y_2)$.
 斜率 $k = (y_2 - y_1) \/ (x_2 - x_1)$, 所以直线表示为 $y = k x + t$.
@@ -84,7 +86,7 @@ $
 
 === $P = Q$ 推导
 
-#image("../../../attach/img/math/sec-crypto-ecc-point-doubling.webp", width: 45%)
+#image("../../../attach/img/crypto-ecc-point-doubling.webp", width: 45%)
 
 此时直线为 $P$ 点切线. 同时对 $x$ 求导:
 $
@@ -111,7 +113,7 @@ $
   $
 ]
 
-蒙哥马利算法类似#link("https://notes.jay-waves.cn/math/numth/%E5%BF%AB%E9%80%9F%E6%A8%A1%E5%B9%82%E7%AE%97%E6%B3%95.md/")[快速模幂算法]. 计算 $[n]P$ 时, 复杂度约为 $cal(O)(M(n) dot log n)$.
+蒙哥马利算法类似#link("https://notes.jay-waves.cn/math/numth/modular-exponentiation.md/")[快速模幂算法]. 计算 $[n]P$ 时, 复杂度约为 $cal(O)(M(n) dot log n)$.
 
 ```txt
 R0 = P
@@ -153,19 +155,23 @@ $+$ 和 $dot$ 是有限域上的运算, 数乘和幂运算分别是加法和乘�
 
 === 点集群的阶
 
+#let count = $abs(E(bb(Z)_p))$
+
 该点集群的阶即素域 $bb(Z)_p$ 上椭圆曲线的点个数.
 由于 $x$ 的整数性不保证 $y$ 的整数性, 所以并非素域上所有 $x$ 值都能由垂直 $x$ 轴直线映射到一个椭圆曲线上的点 $(x, y)$, 其中 $x, y in bb(Z)_p$.
 因此椭圆曲线上的群的阶不一定是 $p$.
 
 为了验证素域上元素满足映射 $phi: x -> (x, sqrt(x^3 + a x + b))$, 需要遍历素域, 然后验证 $x^3 + a x + b$ 是否是模 $p$ 的二次剩余, 即是否存在整数 $y$ 满足 $y^2 = x^3 + a x + b mod p$.
 
-由 Hasse 定理知, 素域上的椭圆曲线点集群的阶满足:
-$
-|E(bb(Z)_p)| = p + 1 - t, quad |t| <= 2 sqrt(p).
-$
-说明其最小为 $|E(bb(Z)_p)| = (sqrt(p) - 1)^2$.
+#theorem([Hasse])[
+    计数包含无穷远点，且
 
-当点总数 $|E(bb(Z)_p)|$ 是素数时, 该群就是一个循环群. 否则是多个循环群的直积, 显然密码学对前者更感兴趣.
+    $ count = p + 1 - t, quad abs(t) <= 2 sqrt(p). $
+
+    因此 $count >= ceil((sqrt(p) - 1)^2)$。
+]
+
+当点总数 $count$ 是素数时, 该群就是一个循环群. 否则是多个循环群的直积, 显然密码学对前者更感兴趣.
 
 === 子群的阶与基点 G
 

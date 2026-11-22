@@ -1,8 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, sidenote, theorem, proof
+#import "@local/ypst-template:0.1.0": template, definition, theorem, proof
 #show: template
   
-#let bmat(..args) = math.mat(delim: "[", ..args)
-
 #import "@preview/cetz:0.5.2"
 
 #let rotate-point(p, angle) = (
@@ -83,35 +81,24 @@
 
 = 矩阵相合
 
-设二次型为
+#let quadratic(a, x) = $x^T a x$
 
-$
-  f(bold(x)) = bold(x)^T A bold(x).
-$
-
-作可逆线性替换
-
-$
-  bold(x) = P bold(y),
-$
-
-则
-
-$
-  f
-  &= (P bold(y))^T A (P bold(y)) \
-  &= bold(y)^T P^T A P bold(y).
-$
-
-因此，在线性替换 $bold(x) = P bold(y)$ 下，二次型的矩阵由 $A$ 变为
-
-$
-  B = P^T A P.
-$
-
-当 $P$ 可逆时，称矩阵 $A$ 与矩阵 $B = P^T A P$ *相合*。
+#definition(numbering: none)[
+    当 $P$ 可逆且 $B = P^T A P$ 时，称矩阵 $A$ 与 $B$ _相合_。
+]
 
 相合描述的是同一个二次型在不同坐标系下的矩阵表示。
+
+#proof[
+    对二次型 $f(bold(x)) = quadratic(A, bold(x))$ 作可逆线性替换 $bold(x) = P bold(y)$，得到
+
+    $
+        f &= (P bold(y))^T A (P bold(y)) \
+          &= quadratic(P^T A P, bold(y)).
+    $
+
+    因此，在新坐标下，二次型的矩阵由 $A$ 变为 $B = P^T A P$。
+]
 
 = 二次型的线性变换
 
@@ -217,15 +204,15 @@ $
 
 = 主轴变换
 
-由于二次型矩阵 $A$ 是实对称矩阵，根据实对称矩阵的谱定理，存在正交矩阵 $Q$，使得
+#theorem(numbering: none)[
+    根据实对称矩阵的谱定理，对于实对称二次型矩阵 $A$，存在正交矩阵 $Q$，使得
 
-$
-  Q^T A Q = Lambda,
-$
+    $ Q^T A Q = Lambda, $
 
-其中 $Lambda$ 是由 $A$ 的特征值构成的对角矩阵。
+    其中 $Lambda$ 是由 $A$ 的特征值构成的对角矩阵。
+]
 
-#link("mat-similarity.pdf")[相似对角化]将原坐标 $bold(x)$ 转换到矩阵 $A$ 的特征向量方向，也就是二次型的主轴方向。
+#link("https://notes.jay-waves.cn/math/linalg/similarity.typ/")[相似对角化]将原坐标 $bold(x)$ 转换到矩阵 $A$ 的特征向量方向，也就是二次型的主轴方向。
 
 令
 
@@ -238,7 +225,7 @@ $
 $
   f
   = bold(y)^T Q^T A Q bold(y)
-  = bold(y)^T Lambda bold(y).
+  = quadratic(Lambda, bold(y)).
 $
 
 此时，二次型中不再含有交叉项，可以直接沿各个主轴进行伸缩。

@@ -1,16 +1,23 @@
-#import "@local/ypst-template:0.1.0": template, sidenote
+#import "@local/ypst-template:0.1.0": template, definition, theorem, proof
 
 #show: template
 
-#let bmat(..args) = $mat(delim: "[", ..args)$
-#let vmat(..args) = $mat(delim: "|", ..args)$
-
 == 正交多项式
-正交函数系 $lr({phi_0(x), phi_1(x), dots.h, phi_n(x)})$, 满足: $ ( phi_i , phi_j ) = integral_a^b phi_i(x) phi_j(x) d x = cases(delim: "{", 0 , quad & j eq.not j, a_i > 0 , quad & i = j) $
+#let inner(f, g) = $lr(⟨f, g⟩)$
 
-如果 $phi_k(x)$ 是 $k$ 次多项式, 则称 $lr({phi_i(x)})$ 为正交多项系.
+#definition(numbering: none)[
+    正交函数系 $lr({phi_0, phi_1, dots.h, phi_n})$ 满足
 
-对 $f , g in C [ a , b ]$ , $( f , g ) = integral_a^b rho(x) f(x) g(x) thin d x$ 是一种#link("https://notes.jay-waves.cn/math/linalg/vectors/inner-product.typ/")[内积关系]. 其中 $rho(x)$ 是权函数, 大概性质是: 非负, 可积, 没有连续零点.
+    $ inner(phi_i, phi_j) = cases(0 & i != j, a_i > 0 & i = j). $
+
+    若每个 $phi_k$ 都是 $k$ 次多项式，则称该函数系为正交多项式系。
+]
+
+对 $f, g in C[a, b]$，可以定义带权#link("https://notes.jay-waves.cn/math/linalg/vectors/inner-product.typ/")[内积]
+
+$ inner(f, g) = integral_a^b rho(x) f(x) g(x) dif x. $
+
+其中权函数 $rho$ 非负、可积，且在任一非空子区间内的积分为正。取 $rho(x) = 1$ 即为无权情形。
 
 === 性质
 正交多项式系 $lr({phi_i(x)})$ 是线性无关的函数系.
@@ -20,32 +27,34 @@
 #strong[$phi_i(x)$ 对应的首一多项式是唯一的].
 
 === 定理
-#strong[定理: 多项式系 ${ phi_0(x) , phi_1(x) , dots.h , phi_k(x) }$ 是正交多项式系 ($ phi_i(x) $ 是 $i$ 次多项式), 充要条件为, 对任何次数不高于 $k - 1$ 的多项式 $q(x)$, 总有:] $ integral_a^b q(x) phi_k(x) d x = 0 $
+#theorem(numbering: none)[
+    设 $phi_i$ 为 $i$ 次多项式。$lr({phi_0, dots.h, phi_k})$ 两两正交，当且仅当对每个 $i = 1, dots.h, k$，
+    以及每个次数低于 $i$ 的多项式 $q$，都有 $inner(q, phi_i) = 0$。
+]
 
 === 三项递推公式
-对于任意一族首一正交多项式系 ${ phi_i(x) }$:
+#theorem(numbering: none)[
+    对于一族首一正交多项式 $lr({phi_i})$，当 $n >= 1$ 时，
 
-$ phi_(n + 1)(x) = ( x - alpha_n ) phi_n(x) - beta_n phi_(n - 1)(x) $
+    $ phi_(n + 1)(x) = (x - alpha_n) phi_n(x) - beta_n phi_(n - 1)(x). $
+]
 
-#strong[证明:]
+#proof[
+    将 $x phi_n$ 在 $phi_0, dots.h, phi_(n + 1)$ 下展开，首一性给出 $c_(n + 1) = 1$。
+    两边与 $phi_k$ 取内积，得到 $inner(x phi_n, phi_k) = c_k inner(phi_k, phi_k)$。
+    当 $k < n - 1$ 时，$x phi_k$ 的次数小于 $n$，所以
+    $inner(x phi_n, phi_k) = inner(phi_n, x phi_k) = 0$。
 
-将 $x phi_n(x)$ 在 $lr({phi_0(x), phi_1(x), dots.h, phi_n(x), phi_(n + 1)(x)})$ 基下展开: $ x phi_n(x) = sum_(i = n - 1)^(n + 1) c_i phi_i(x) , quad c_(n + 1) = 1 $
+    取 $k = n$ 得到 $alpha_n = c_n = frac(inner(x phi_n, phi_n), inner(phi_n, phi_n))$。
+    取 $k = n - 1$，由于 $x phi_(n - 1) - phi_n$ 的次数低于 $n$，有
 
-两边与 $phi_k(x)$ 取内积, 由于正交性: $ chevron.l x phi_n , phi_k chevron.r = c_k chevron.l phi_k , phi_k chevron.r $
+    $ inner(x phi_n, phi_(n - 1)) = inner(phi_n, x phi_(n - 1)) = inner(phi_n, phi_n). $
 
-取 $k = n$ 得到: $ a_n = c_n = frac((x phi_n, phi_n), (phi_n, phi_n)) $
-
-取 $k = n - 1$ 得到 $ 0 = chevron.l x phi_n , phi_(n - 1) chevron.r - beta_n chevron.l phi_(n - 1) , phi_(n - 1) chevron.r $
-
-由内积的对称性: $ chevron.l x phi_n , phi_(n - 1) chevron.r = chevron.l phi_n , x phi_(n - 1) chevron.r = chevron.l phi_n , phi_n + alpha_(n - 1) phi_(n - 1) + beta_(n - 1) phi_(n - 2) chevron.r = chevron.l phi_n , phi_n chevron.r $
-
-带入得到 $ beta_n = frac((phi_n, phi_n), (phi_(n - 1), phi_(n - 1))) $
-
-$square.filled.medium$
+    于是 $beta_n = c_(n - 1) = frac(inner(phi_n, phi_n), inner(phi_(n - 1), phi_(n - 1)))$。
+]
 
 == Legendre 多项式
-$ {L_0(x) equiv 1\
-L_n(x) = frac(1, 2^n n !) dot frac(d^n, d x^n) [ ( x^2 - 1 )^n ] quad (n = 1 , 2 , dots.h) $
+$ cases(L_0(x) = 1, L_n(x) = frac(1, 2^n n!) frac(d^n, d x^n) [(x^2 - 1)^n] & n >= 1) $
 
 勒让德多项式系 $lr({L_n(x)})$ 是区间 $[ - 1 , 1 ]$ 上的正交多项式系.
 
@@ -57,8 +66,3 @@ $H_n(x)$ 是 $n$ 次多项式, 最高次项系数为 $a_n = 2^n$. Hermite 多项
 $ integral_(- oo)^oo e^(- x^2) H_m(x) H_n(x) thin d x = cases(delim: "{", 0 , & m eq.not n, 2^n n ! sqrt(pi) , & m = n) $
 
 == Chebyshev 多项式
-
-
-
-
-

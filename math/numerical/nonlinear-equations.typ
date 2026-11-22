@@ -1,9 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, sidenote
+#import "@local/ypst-template:0.1.0": template, theorem, definition
 
 #show: template
-
-#let bmat(..args) = $mat(delim: "[", ..args)$
-#let vmat(..args) = $mat(delim: "|", ..args)$
 
 = 非线性方程的迭代解法
 
@@ -17,33 +14,42 @@ $ x_(k + 1) = phi(x_k) $
 
 == 收敛性判断 (压缩映射原理)
 
-对于初始值 $x_0 in [ a , b ]$, 若简单迭代法收敛, 那么必须满足以下两个条件:
+#let interval = $[a, b]$
+#let err(k) = $abs(s - x_k)$
+#let delta(k) = $abs(x_k - x_(k - 1))$
 
-- 自映射: 当 $ x in [ a , b ] , quad phi(x) in [ a , b ] $
-- 压缩性: 当 $ x in(a , b) , quad | phi(x)' | lt.eq L < 1 $, $L$ 为常数
+#theorem(numbering: none)[
+    对于任意初始值 $x_0 in interval$，若 $phi$ 在 $interval$ 上连续并满足以下条件，
+    则简单迭代法收敛到区间内唯一的不动点 $s$，误差至少按几何速度衰减。
 
-满足上述条件可以保证求解的序列线性收敛, 并可以成立误差估计式:
+    - 自映射：对任意 $x in interval$，有 $phi(x) in interval$。
+    - 压缩性：对任意 $x in (a, b)$，有 $abs(phi'(x)) <= L < 1$，其中 $L$ 为常数。
 
-
-$ | s - x_k | lt.eq frac(L^k, 1 - L) | x_1 - x_0 | $ $ | s - x_k | lt.eq frac(L, 1 - L) | x_k - x_(k - 1) | $
+    $
+        err(k) &<= frac(L^k, 1 - L) delta(1) \
+        err(k) &<= frac(L, 1 - L) delta(k) quad (k >= 1)
+    $
+]
 
 在实际求解时, 采用以下标准:
 
-$ frac(| x_k - x_(k - 1) |, | x_k |) lt.eq eta $
+$ frac(delta(k), abs(x_k)) lt.eq eta $
 
 == 收敛速度
 
-定义 $e_k = s - x_k$, 收敛因子 $c$ 以及 $r$ 阶收敛速度:
+#definition(numbering: none)[
+    定义 $e_k = s - x_k$, 收敛因子 $c$ 以及 $r$ 阶收敛速度:
 
-$ lim_(k arrow.r oo) frac(| e_(k + 1) |, | e_k |^r) = c $
+    $ lim_(k arrow.r oo) frac(| e_(k + 1) |, | e_k |^r) = c $
+]
 
 求解到某阶 $k gt.eq K$ 时进行判断:
 
-- $r = 1$, 线性收敛, $0 < c lt.eq 1$
+- $r = 1$, 线性收敛, $0 < c < 1$
 - $r = 2$, 平方收敛
 - $r > 1$, 统称为超线性收敛
 
-在先前的收敛性判断中, 简单迭代法是线性收敛的, 若能够满足以下条件:
+在先前的收敛性判断中, 简单迭代法的误差至少按几何速度衰减。若还能满足以下条件:
 
 - $phi^(( i )) ( s ) = 0 , ( i = 1 , 2 , dots.c , m - 1 )$
 - $phi^(( m )) ( s ) eq.not 0$
@@ -80,10 +86,10 @@ $
   f(x) = f(x_0) + f'(x_0)(x-x_0) + o(x-x_0)^2
 $
 
-忽略高阶项，代入 $f(x)=0$ ，得到 $x_1$ ： 
+忽略高阶项，代入 $f(x)=0$ ，得到 $x_1$ ：
 
 $
-  x_1 = x_0 - f'(x_0)^(-1)f(x_0) 
+  x_1 = x_0 - f'(x_0)^(-1)f(x_0)
 $
 
 不断重复该过程：
@@ -98,16 +104,20 @@ $
 
 === 小范围(局部)收敛定理:
 
-- $f''(x)$ 连续且 $f'(x) eq.not 0$, 那么 $x_0$ 在靠近 $s$ 的某个范围内收敛于 $s$.
-- $f''(x) eq.not 0$, 且 $x_0 eq.not s$, 则迭代法是平方收敛的.
+#theorem(numbering: none)[
+    - $f''(x)$ 连续且 $f'(x) eq.not 0$, 那么从充分靠近 $s$ 的 $x_0$ 出发，迭代序列收敛于 $s$.
+    - $f''(s) eq.not 0$，且 $x_0 eq.not s$, 则迭代法是平方收敛的.
+]
 
-=== 大范围收敛定理:
+=== 大范围收敛定理
 
-- $f(x)$ 在区间 $( a , b )$ 内变号, 即 $f(a) f(b) < 0$
-- 在区间内 $f''(x)$ 不变号
-- 在区间内 $f'(x) eq.not 0$
-- $f(x_0) f''(x_0) > 0$
-- 满足上述四个条件, 那么牛顿法#strong[单调平方收敛]于 $s$.
+#theorem(numbering: none)[
+    - $f$ 在 $[a, b]$ 上二次连续可导且在区间两端异号, 即 $f(a) f(b) < 0$
+    - 在区间内 $f''(x)$ 不变号
+    - 在区间内 $f'(x) eq.not 0$
+    - $f(x_0) f''(x_0) > 0$
+    - 满足上述四个条件时，牛顿迭代单调收敛于 $s$，且至少二阶收敛。
+]
 
 == 重根牛顿法
 
@@ -140,8 +150,3 @@ $ x_(k + 1) = x_k - frac(f(x_k) ( x_k - x_(k - 1) ), f(x_k) - f ( x_(k - 1) )) $
 如果我们固定初始点 $( x_0 , f(x_0) )$, 那么我们可以得到#strong[单点割线法] (一阶收敛):
 
 $ x_(k + 1) = x_k - frac(f(x_k) ( x_k - x_0 ), f(x_k) - f(x_0)) $
-
-
-
-
-

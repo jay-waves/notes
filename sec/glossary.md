@@ -103,7 +103,7 @@ Content Security Policy, 内容安全策略, 用于防止跨站脚本 (XSS) 攻�
 
 ### DLP
 
-Discrete Logarithm Problem, 离散对数问题, 见 [欧拉定理](../math/numth/欧拉定理.md)
+Discrete Logarithm Problem, 离散对数问题, 见 [欧拉定理](../math/numth/euler-theorem.md)
 
 ### DH
 

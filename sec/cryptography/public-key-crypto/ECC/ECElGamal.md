@@ -1,6 +1,6 @@
 ##  ECC-Elgamal
 
-基于 Elgamal 公钥体制建立,  Elgamal 体制基于[离散对数困难问题](../../../../math/numth/欧拉定理.md), ECC-Elgammal 基于[椭圆曲线群中的离散对数困难问题](https://notes.jay-waves.cn/math/algebra/elliptic-curve/elliptic-curve.typ/).
+基于 Elgamal 公钥体制建立,  Elgamal 体制基于[离散对数困难问题](../../../../math/numth/euler-theorem.md), ECC-Elgammal 基于[椭圆曲线群中的离散对数困难问题](https://notes.jay-waves.cn/math/algebra/elliptic-curve/elliptic-curve.typ/).
 
 ### 密钥生成
 

@@ -1,9 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, sidenote
+#import "@local/ypst-template:0.1.0": template, sidenote, definition, theorem, proof, corollary
 
 #show: template
-
-#let bmat(..args) = $mat(delim: "[", ..args)$
-#let vmat(..args) = $mat(delim: "|", ..args)$
 
 = 特征值求解问题
 
@@ -69,29 +66,42 @@ $ u_k = frac(A u_(k - 1), norm(u_(k - 1))) = frac(A^2 u_(k - 2), norm(A u_(k - 2
 如果不用移位法, 也可以通过正交投影消除 $lambda_n$ 的影响: $ B = A - lambda_n v_n v_n^top $, 其中 $v_n$ 是 $lambda_n$ 对应特征向量, 此时 $B$ 的最小特征值是 $A$ 的次小特征值 $lambda_(n - 1)$
 
 == 盖尔圆盘定理 (Gershgorin Circle)
-对于矩阵 $A = ( a_(i j) ) in bb(C)^(n times n)$, 定义每一行的#emph[盖尔圆盘]:
+#let radius(i) = $sum_(j != i) abs(a_(i j))$
 
-$ D_i = lr({ z in bb(C): |z - a_(i i)| lt.eq sum_(j eq.not i) |a_(i j)| }) $
+#definition(numbering: none)[
+    对于矩阵 $A = (a_(i j)) in bb(C)^(n times n)$，定义每一行的盖尔圆盘：
 
-定理: #strong[矩阵 $A$ 的所有特征值都包含在所有盖尔圆盘的并集中] $sigma(A) subset.eq union.big_(i = 1)^n D_i$
+    $ D_i = lr({z in bb(C): abs(z - a_(i i)) <= radius(i)}) $
+]
 
-#strong[证明]:
+#theorem(numbering: none)[
+    矩阵 $A$ 的所有特征值都包含在盖尔圆盘的并集中。
 
-取特征方程 $A x = lambda x$ 的最大分量 $x_k$, 比较:
+    $ sigma(A) subset.eq union.big_(i=1)^n D_i $
+]
 
-$ | lambda - a_(k k) | = lr(|sum_(j eq.not k) a_(k j) x_j|) lt.eq sum_(j eq.not k) | a_(k j) norm(x_j | lt.eq sum_(j eq.not k) | a_(k j)) x_k | $
+#proof[
+    取特征方程 $A x = lambda x$ 的非零特征向量 $x$，令 $abs(x_k)$ 为其最大分量的模。比较：
 
-消掉 $| x_k |$, 得到:
+    $
+        abs(lambda - a_(k k)) abs(x_k)
+        &= abs(sum_(j != k) a_(k j) x_j) \
+        &<= sum_(j != k) abs(a_(k j)) abs(x_j) \
+        &<= radius(k) abs(x_k).
+    $
 
-$ | lambda - a_(k k) | lt.eq sum_(j eq.not k) | a_(k j) | $
-
-$square.filled.medium$
+    消去 $abs(x_k) > 0$，得到 $abs(lambda - a_(k k)) <= radius(k)$，故 $lambda in D_k$。
+]
 
 === 推论1
-#strong[若有一组 $k$ 个盖尔圆盘的并集, 与其余圆盘完全不相交, 则该并集中恰好包含 $k$ 个特征值. (按代数重数计)].
+#corollary(numbering: none)[
+    若有一组 $k$ 个盖尔圆盘的并集与其余圆盘完全不相交，则该并集中恰好包含 $k$ 个特征值（按代数重数计）。
+]
 
 === 推论2
-#strong[若对所有 $i$, 均满足严格对角占优: $ | a_(i i) | > sum_(j eq.not i) | a_(i j) | $, 则所有圆盘不包含零点, 于是 $0 in.not sigma(A)$, 矩阵必然可逆.]
+#corollary(numbering: none)[
+    若对所有 $i$ 均满足严格对角占优 $abs(a_(i i)) > radius(i)$，则所有圆盘都不包含零点。于是 $0 in.not sigma(A)$，矩阵必然可逆。
+]
 
 == Jacobi
 …
@@ -99,9 +109,3 @@ $square.filled.medium$
 == QR 分解法
 === Householder 矩阵
 #strong[定义: $H$ 是对称正交矩阵, 满足 $H = I - 2 v v^top$, 其中 $v$ 是单位向量.]
-
-
-
-
-
-

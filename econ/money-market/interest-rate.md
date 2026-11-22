@@ -22,7 +22,7 @@ $PV$ (Present Value)，年利率 $r$ ，时间 (y) $t$ ，预期未来收益 $FV
 
 $$1+i=\left(1+\frac{j}{m}\right)^m=e^{r_c}$$
 
-![](../../attach/img/econ/compounding-accumulation.svg) 
+![](../../attach/img/econ-compounding-accumulation.svg) 
 
 累计因子 $A$ 回答 “今天 1 元到期时变为多少”，折现因子则取其倒数。
 

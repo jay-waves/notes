@@ -4,7 +4,7 @@
 
 ### 原理
 
-当私钥 $d$ 过小且满足: $3d<n^{\frac{1}{4}}$, 且 $q < p < 2q$，使用 **[连分数理论](../../../../../math/numth/连分数理论.md)** 在多项式时间内破解 $d$.
+当私钥 $d$ 过小且满足: $3d<n^{\frac{1}{4}}$, 且 $q < p < 2q$，使用 **[连分数理论](../../../../../math/numth/continued-fractions.md)** 在多项式时间内破解 $d$.
 
 由前提条件可证明不等式:
 
@@ -36,7 +36,7 @@ $$\frac{1}{2d}\ >\ \frac{1}{N^{\frac{1}{4}}}$$
 , 即:  
 $$\mid \frac{e}{n}-\frac{k}{d}\mid\ <\ \frac{1}{2d^{2}}$$
 
-由 [Legendre's theorem](../../../../../math/numth/连分数理论.md) 知, 若 $\mid x\ -\ \frac{a}{b}\mid \ <\ \frac{1}{2b^2}$, 其中 x 为分数, ab 为不互质的正整数, 那么 $\frac{a}{b}$ 必然是 x 的一个收敛分数.  
+由 [Legendre's theorem](../../../../../math/numth/continued-fractions.md) 知, 若 $\mid x\ -\ \frac{a}{b}\mid \ <\ \frac{1}{2b^2}$, 其中 x 为分数, ab 为不互质的正整数, 那么 $\frac{a}{b}$ 必然是 x 的一个收敛分数.  
 所以 $\frac{k}{d}$ 是 $\frac{e}{n}$ 的一个渐进分数. 此时不断通过 $\frac{e}{n}$ 的连分数商不断向后遍历其渐进分数, 直到遍历到符合条件的 $\frac{k}{d}$, 依此 k 和 d 还可以进一步求出 N 的分解. 
 
 Wiener 证明了该方法在上述前提条件下可以在**多项式时间**破解 RSA. 该条件只是一个**近似上界**.

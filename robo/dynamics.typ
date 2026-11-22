@@ -38,3 +38,11 @@ $ h(theta, dot(theta)) = C(theta, dot(theta))dot(theta) + g(theta) + f(dot(theta
 = Acutation, Gearing and Friction 
 
 > 挪到电机选型里
+
+= PBD (Position-based Dynamics)
+
+
+== Strain Limiting
+
+== collision limiting
+

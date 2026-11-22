@@ -33,6 +33,16 @@ $$D_n=\frac{P-\sum_{i=1}^{n-1}C_iD_i}{M+C_n}$$
 
 利用已知折现率，逐步计算更长期限的折现率。最终得到 *Zero Coupon Rate*, 和 *Yield Curve*. 
 
+```mermaid
+flowchart LR
+    A[Cash: Short-term Deposit Quotes] --> D[Short-term DF]
+    D --> E[FRA: Extend to 4,5,6,9M]
+    B[FRA Quotes] --> E
+    E --> F[IRS: Extend to 4Y Quarterly ]
+    C[Swap Quotes] --> F
+    F --> G[Complete DF Table]
+```
+
 ### Zero Coupon Rate 
 
 Zero-Coupon (零息) 就是指某个金融产品中途不支付任何利息，到期一次性收回本息。

@@ -1,9 +1,9 @@
-#import "@local/ypst-template:0.1.0": template, sidenote
+#import "@local/ypst-template:0.1.0": template, definition, theorem, proof
 
 #show: template
 
-#let bmat(..args) = $mat(delim: "[", ..args)$
-#let vmat(..args) = $mat(delim: "|", ..args)$
+#let variance = math.op("Var")
+#let covariance = math.op("Cov")
 
 = 概率密度函数
 
@@ -11,13 +11,15 @@
 
 == 期望
 
-随机变量 $x$ 服从概率分布 $p(x)$，函数 $f(x)$ 的期望定义为
+#definition(numbering: none)[
+    随机变量 $x$ 服从概率分布 $p(x)$，函数 $f(x)$ 的期望定义为
 
-$ E_x[f(x)] = integral f(x) p(x) dif x. $
+    $ E_x[f(x)] = integral f(x) p(x) dif x. $
 
-对于多个随机变量，
+    对于多个随机变量，
 
-$ E_(x,y)[f(x,y)] = integral integral f(x,y) p(x,y) dif x dif y. $
+    $ E_(x,y)[f(x,y)] = integral integral f(x,y) p(x,y) dif x dif y. $
+]
 
 期望可以理解为：按照不同取值出现的概率，对函数值进行加权平均。
 
@@ -33,15 +35,15 @@ $ mu = E[x] $
 
 *方差*描述数据围绕均值的离散程度：
 
-$ sigma^2 = "Var"(x) = E[(x - mu)^2] $
+$ sigma^2 = variance(x) = E[(x - mu)^2] $
 
 *标准差*为方差的正平方根：
 
-$ sigma = sqrt("Var"(x)). $
+$ sigma = sqrt(variance(x)). $
 
 两个随机变量 $x$ 和 $y$ 的*协方差*为
 
-$ "Cov"(x,y) = E[(x - mu_x)(y - mu_y)]. $
+$ covariance(x,y) = E[(x - mu_x)(y - mu_y)]. $
 
 - 协方差为正：两者通常同向变化。
 - 协方差为负：两者通常反向变化。
@@ -56,20 +58,22 @@ $ Sigma = E[(bold(x) - bold(mu))(bold(x) - bold(mu))^T]. $
 
 == 方差恒等式
 
-方差也可以写成
+#theorem(numbering: none)[
+    方差也可以写成
 
-$ "Var"(x) = E[x^2] - E[x]^2. $
+    $ variance(x) = E[x^2] - E[x]^2. $
+]
 
-推导如下：
-
-$
-E[(x - mu)^2]
-&= E[x^2 - 2 mu x + mu^2] \
-&= E[x^2] - 2 mu E[x] + mu^2 \
-&= E[x^2] - 2 mu^2 + mu^2 \
-&= E[x^2] - mu^2 \
-&= E[x^2] - E[x]^2.
-$
+#proof[
+    $
+    E[(x - mu)^2]
+    &= E[x^2 - 2 mu x + mu^2] \
+    &= E[x^2] - 2 mu E[x] + mu^2 \
+    &= E[x^2] - 2 mu^2 + mu^2 \
+    &= E[x^2] - mu^2 \
+    &= E[x^2] - E[x]^2.
+    $
+]
 
 == 众数
 
@@ -79,13 +83,15 @@ $
 
 = 标准化
 
-对均值为 $mu$、标准差为 $sigma$ 的随机变量 $x$，定义
+#definition(numbering: none)[
+    对均值为 $mu$、标准差为 $sigma > 0$ 的随机变量 $x$，定义
 
-$ z = (x - mu) / sigma. $
+    $ z = (x - mu) / sigma. $
+]
 
 标准化后的变量满足
 
-$ E[z] = 0, quad "Var"(z) = 1. $
+$ E[z] = 0, quad variance(z) = 1. $
 
 逆变换为
 
@@ -93,13 +99,13 @@ $ x = mu + sigma z. $
 
 == 多变量标准化
 
-若随机向量 $bold(x)$ 的均值为 $bold(mu)$，协方差矩阵为 $Sigma$，则可进行白化变换：
+若随机向量 $bold(x)$ 的均值为 $bold(mu)$，协方差矩阵 $Sigma$ 为正定矩阵，则可进行白化变换：
 
 $ bold(z) = Sigma^(-1/2)(bold(x) - bold(mu)). $
 
 变换后有
 
-$ E[bold(z)] = bold(0), quad "Cov"(bold(z)) = I. $
+$ E[bold(z)] = bold(0), quad covariance(bold(z)) = I. $
 
 逆变换为
 

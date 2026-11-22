@@ -163,4 +163,4 @@ void delete(struct skip_list *list, int key)
 ```
 
 
-> 代码实现及样例见 [skip_list.c](../../../src/skip_list.c)
+> 代码实现及样例见 [skip_list.c](../src/skip_list.c)

@@ -23,7 +23,7 @@ $h^*$ 是节点 $n$ 到目标的真实的最优成本。$h$ 实质是算法选�
 在简单网格图（代价就是四方形距离）中，$h(n)$ 可以用曼哈顿距离，如图：
 
 <figure>
-  <img src="../../attach/img/algo/a-star.webp">
+  <img src="../../attach/img/algo-a-star.webp">
   <figcaption>Source: <a href="https://www.redblobgames.com/pathfinding/a-star/introduction.html">Red Blob Games</a></figcaption>
 </figure>
 

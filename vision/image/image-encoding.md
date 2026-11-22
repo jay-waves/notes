@@ -71,6 +71,12 @@ H(X_n|X_{n-1})\ll H(X_n)
 (RGB -> YCbCr)     (DCT)    (Zigzag -> DC/AC)    (Huffman)
 ```
 
+
+<figure>
+    <img src="../../attach/img/imgproc-jpeg-encoding.webp" width=400>
+    <figcaption>Source: <a href="https://www.slideserve.com/giacomo-allen/lossy-image-compression-a-quick-tour-of-jpeg-coding-standard">Giacomo Allen</a></figcaption>
+</figure>
+
 - 使用 $8\times 8$ DCT 变换
 - 使用量化表对 64 个DCT 系数进行线性量化，对于每个 $8\times 8$ DCT 块：
     - 对于零频率分量 $F(0,0)$ ，称其为 DC (Direct Current)，代表了图像平均亮度（能量最大）

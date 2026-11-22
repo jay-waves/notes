@@ -14,7 +14,7 @@
 
 ### 模数 $N$
 
-由[算术基本定理](../../../../math/numth/质数.md), 一个合法 RSA 模数 $N$ 只有唯一一种分解 $p\cdot q$.
+由[算术基本定理](../../../../math/numth/primes.md), 一个合法 RSA 模数 $N$ 只有唯一一种分解 $p\cdot q$.
 
 什么 $p, q$ 不行?
 - $p,q$ 差值过小不行, 存在 [RSA Fermat Attack](RSA-weakness/RSA%20Fermat%20Attack.md). 当 N 取 `1024b` 时, pq 可分别取 `516b, 508b`
@@ -57,9 +57,9 @@ $$x^{e}\equiv x\pmod{N}$$
 
 ### 参考数学算法
 
-- [欧几里得算法](../../../../math/numth/欧几里得算法.md) 求最大公因子和逆元.
-- [快速模幂算法](../../../../math/numth/快速模幂算法.md) 求指数运算.
-- [米勒罗宾方法](../../../../math/numth/素性检测-米勒罗宾方法.md) 判断素数, 概率性算法.
+- [欧几里得算法](../../../../math/numth/euclidean-algorithm.md) 求最大公因子和逆元.
+- [快速模幂算法](../../../../math/numth/modular-exponentiation.md) 求指数运算.
+- [米勒罗宾方法](../../../../math/numth/miller-rabin.md) 判断素数, 概率性算法.
 
 ## 参考
 

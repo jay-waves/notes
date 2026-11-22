@@ -47,20 +47,32 @@ $C_i$ 在 $T_i$ 收到的现金流
 
 $D(t, T)$ 折现因子 (discount factor, DF), 在 $t$ 时购买 $T$ 时的 \$1 所需的价格
 
+Zero Coupon rate (零息利率): 从 Spt 到某个到期日，中间不付息，只看终值的年化收益率
+
+Forward rate (远期利率): 未来的 Spot date 到 End date 的利率
+
+Par swap rate (平价互换利率): 从 Spot date 开始连续付多期利息，多少的固定利率才能使 Swap 初始净值为零.
+
 Day-count convention. 计息天数规则. 如 ACT/360 用 $\alpha = \frac{d}{360}$, ACT/365 用
 $\alpha = \frac{d}{365}$ 
 
+$\alpha$ 被称为 Year Fraction / Accrual Factor. $\tau$ 被称为 Time to Maturity (剩余期限)。
+两者计法类似，只是应用场景不同。
+
 Spot, fixing, accrual start, payment date. 即期交割日 (一般 T+2)、定盘日 (确定浮动利率或汇率的日期)、
 计息起始日 (利率开始累计的日期)、付款日 (实际收付资金的日期)。
-
-$S, c, p, q, \sigma$ 现货、看涨价格、看跌价格、连续股息率、年华波动率
 
 Eurocurrency: offshore US dollar 
 
 Basis Point (基点, bp) ，1bp = 0.01%
 
-Mark-to-Market (MTM, 盯市) 按当前市场价格，重新计算持仓的价值和盈亏，而不是按买入价计价 
+Mark-to-Market (MTM, 盯市) 按当前市场价格，重新计算持仓的价值和盈亏，而不是按买入价计价。也就是每日重新结算
 
 Break-even 盈亏平横
 
 Level payments. 等额付款。
+
+OTC / Exchange Market. OTC 是分散、无固定交易场所的场外交易市场，买卖双方可以直接协商交易；
+    Exchange 则是交易所市场，更集中、有组织、标准化，通过平台统一撮合。
+
+p.a. is short for 'per annum' 

@@ -90,9 +90,11 @@ $(F^times, dot.op)$ 为 $p^n - 1$ 阶循环群. 若 $F^times$ 由元素 $u$ 生�
   所以 $d divides n$.
 ]
 
-$x^(p^n) - x$ 在有限域 $#GF($p^n$)$ 上可以完全线性分解, 但是在更小的基域 $#GF($p^m$)$ 上不能完全分解.
-即在 $#GF($p^m$), m < n$ 上含有次数大于一的不可约多项式 $f(x)$.
-由上述定理, 当且仅当 $m divides n$ 时, 取 $d dot m = n$, 度为 $d$ 的不可约多项式 $f(x) divides x^(p^n) - x$, 这意味着通过代数扩域构造的有限域 $G(p^m) \/ (f(x)) tilde.eq G(p^n)$.
+多项式 $x^(p^n) - x$ 的根恰好是 $GF(p^n)$ 的元素。
+当 $m < n$ 且 $m divides n$ 时，它在子域 $GF(p^m)$ 上不能完全分解成一次因子。
+令 $d = n/m$，取 $GF(p^m)[x]$ 上次数为 $d$ 的不可约因子 $f(x)$，则
+
+$ GF(p^m)[x] / (f(x)) tilde.eq GF(p^n). $
 
 #corollary[
   $p^m$ 阶域是 $p^n$ 阶域的子域, 当且仅当 $m divides n$.

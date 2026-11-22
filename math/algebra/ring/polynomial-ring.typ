@@ -1,4 +1,4 @@
-#import "@local/ypst-template:0.1.0": template, theorem, proof
+#import "@local/ypst-template:0.1.0": template, theorem
 
 #show: template
 
@@ -17,6 +17,8 @@
 
 = 其他多项式表示方法
 
+#let coeffs = $sum_(k=0)^n a_k x^k$
+
 == 系数法
 
 $
@@ -32,12 +34,12 @@ $
 == 离散傅里叶变换形式
 
 $
-P(x) = sum_(k = 0)^(n - 1) a_k dot exp(2 pi i k x \/ n)
+P(e^(2 pi i j / N)) = sum_(k=0)^n a_k e^(2 pi i j k / N) quad (N > n, j = 0, dots.h, N-1)
 $
 
 == 拉格朗日插值形式
 
-见#link("https://notes.jay-waves.cn/math/numerical/interpolation-and-approximation.typ/")[插值与多项式逼近].
+见#link("https://notes.jay-waves.cn/math/numerical/interpolation.typ/")[插值与多项式逼近].
 
 $
 P(x) = sum_(i = 1)^n P(x_i) product_(j != i) frac(x - x_j, x_i - x_j)
@@ -47,10 +49,10 @@ $
 
 设有 $n$ 次多项式:
 $
-P(x) = a_0 + a_1 x + a_2 x^2 + dots.c + a_n x^n
+P(x) = coeffs
 $
 
-对于点集 $(x_0, x_1, dots.c, x_n)$, 有多项式值集 $bold(b) = V_(n + 1) dot bold(a)$, 其中 $V$ 是#link("https://notes.jay-waves.cn/math/linalg/determinant.typ/")[范德蒙行列式].
+对于点集 $(x_0, x_1, dots.c, x_n)$, 有多项式值集 $bold(b) = V_(n + 1) dot bold(a)$, 其中 $V$ 是#link("https://notes.jay-waves.cn/math/linalg/determinant.typ/")[范德蒙矩阵].
 
 $
 bold(b) = mat(delim: "(", P(x_0); P(x_1); dots.v; P(x_n))
@@ -61,32 +63,28 @@ $
 bold(a) = mat(delim: "(", a_0; a_1; dots.v; a_n)
 $
 
-如果 $x_1, x_2, dots.c, x_n$ 互不相同, 可知
+如果 $x_0, x_1, dots.c, x_n$ 互不相同, 可知
 $
-|V| = product_(1 <= i < j <= n) (x_j - x_i) != 0
+|V| = product_(0 <= i < j <= n) (x_j - x_i) != 0
 $
 此时 $V$ 是可逆的, 可以唯一确定多项式系数 $bold(a) = V^(-1) bold(b)$.
 
 = 不可约多项式
 
-#theorem[
-  upright("Eisenstein") 判别法: 对于有理数域 $bb(Q)$ 上的多项式
+#theorem([Eisenstein 判别法])[
+  对于整数系数多项式
   $
   f(x) = a_n x^n + a_(n - 1) x^(n - 1) + dots.c + a_1 x + a_0,
   $
   如果存在素数 $p$, 满足:
-  1. $p divides a_n$
+  1. $p$ 不整除 $a_n$
   2. $p divides a_(n - 1), a_(n - 2), dots.c, a_1, a_0$
   3. $p^2$ 不整除 $a_0$
 
   那么 $f(x)$ 在有理数域 $bb(Q)$ 上不可约.
 ]
 
-#proof[
-  首先明确, 准则只是一个充分条件.
-
-  ...
-]
+该判别法给出不可约的充分条件。
 
 $upright("GF")(2)$ 上多项式:
 $

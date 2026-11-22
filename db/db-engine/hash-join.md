@@ -1,11 +1,26 @@
 
-## Nested Hash Join
+| Engines | equi-join | Sort-merge join when | NLJ when
+------|-----------|----------------|-------------
+PostgreSQL | In-Ram (or Grace) hash join | sorted order | tiny inner; non-equi;
+DuckDB | Hash join | Rnage / inequi variants | arbitrary predicates
+SQLite | NLJ | Never | 
 
-## Chunk Hash Join
+## 1. Nested Loop Join
 
-## External Hashing
+## 2. Chunk Nested Loop Join
 
-## External Hashing Join
+## 3. Indexed Nested Loop Join
 
-## Sort-Merge Join
 
+## 4. Sort-Merge Join
+
+### External Sort-merge
+
+
+## 5. External Hashing Join
+
+### External Hashing
+
+### Grace hashing join
+
+### Radix hhasing join

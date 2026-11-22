@@ -2,25 +2,27 @@
 
 #show: template
 
-#let bmat(..args) = $mat(delim: "[", ..args)$
-#let vmat(..args) = $mat(delim: "|", ..args)$
-
 #quote(block: true)[
 参考: #link("https://www.bilibili.com/video/BV1za411F76U/?vd_source=389ad1f24e143504d05c538916c8c532")[Introduction to FFT, Reducible]
 ]
 
 = 快速傅里叶变换
 
-FFT 是以 O(nlogn) 复杂度计算多项式乘积的算法. 此前算法复杂度为 O(n^2)
+FFT 可用于将多项式乘法的复杂度从 $O(n^2)$ 降到 $O(n log n)$。
 
-FFT 有四个关键思想: - 估值和插值相互转换. - 在对称点进行估值. - 估值点选为 1 的 $n^(t h)$ 根. - 插值运算和估值运算相似性.
+FFT 有四个关键思想:
+
+- 估值和插值相互转换.
+- 在对称点进行估值.
+- 估值点选为 1 的 $n^(t h)$ 根.
+- 插值运算和估值运算相似性.
 
 === 估值和插值相互转换
 对于多项式 $A(x) = a_0 + a_1 x + dots.h + a_n x^n$, 可以将其表示为系数序列 $arrow(A) = [ a_0 , a_1 , a_2 , dots.h , a_n ]$; 也可以用 n+1 个 $A(x)$ 上的点表示: $hat(A) = [ med ( x_0 , A(x_0) ) , med ( x_1 , A(x_1) ) , med dots.h , med ( x_n , A(x_n) ) med ]$.
 
 要计算 $A(x) = a_0 + a_1 x + dots.h + a_n x^n$ 和 $B(x) = b_0 + b_1 x + dots.h + b_n x^n$ 的乘积 $C(x) = A(x) dot B(x)$. 除了用 O(n^2) 时间计算 $arrow(A) dot arrow(B)^T$, 还可以以 O(n) 计算 $hat(A) dot hat(B)$.
 
-该方法的瓶颈在于, 如何用 $arrow(A)$ 计算 $hat(A)$ (估值运算); 求出 $hat(A)$ 后, 如何用 $hat(A)$ 计算 $arrow(A)$ (#link("https://notes.jay-waves.cn/math/numerical/interpolation-and-approximation.typ/")[插值]操作): $arrow(A) , arrow(B) arrow.r hat(A) , hat(B) arrow.r hat(C) arrow.r arrow(C)$
+该方法的瓶颈在于, 如何用 $arrow(A)$ 计算 $hat(A)$ (估值运算); 求出 $hat(A)$ 后, 如何用 $hat(A)$ 计算 $arrow(A)$ (#link("https://notes.jay-waves.cn/math/numerical/interpolation.typ/")[插值]操作): $arrow(A) , arrow(B) arrow.r hat(A) , hat(B) arrow.r hat(C) arrow.r arrow(C)$
 
 === 对称点估值
 不妨设 n 是 $2^k$.
@@ -57,21 +59,31 @@ $- x , x$ 等价于 $omega^j , omega^(j + n / 2)$. 估值自变量集通过递�
 同时, 在 $P_1$ 和 $P_2$ 上也递归调用 FFT, 结束条件定为 n=1, $omega$ 符号伴随运算即可, #strong[最后可约掉吗?]
 
 === 插值和估值的相似性
+#let values = $mat(delim: "[", P(1); P(omega); P(omega^2); dots.v; P(omega^(n - 1)))$
+#let coeffs = $mat(delim: "[", p_0; p_1; p_2; dots.v; p_(n - 1))$
+#let fourier(w) = $mat(delim: "[",
+    1, 1, 1, dots.c, 1;
+    1, w, w^2, dots.c, w^(n - 1);
+    1, w^2, w^4, dots.c, w^(2(n - 1));
+    dots.v, dots.v, dots.v, dots.down, dots.v;
+    1, w^(n - 1), w^(2(n - 1)), dots.c, w^((n - 1)^2),
+)$
+
 #strong[估值, Evaluation]
 
-$ mat(delim: "[", P(omega^0); P(omega^1); P(omega^2); dots.v; P ( omega^(n - 1) )) = mat(delim: "[", 1, 1, 1, dots.c, 1; 1, omega^1, omega^2, dots.h, w^(n - 1); 1, omega^2, omega^4, dots.h, omega^(2 ( n - 1 )); dots.v, , , dots.down, dots.v; 1, omega^(n - 1), omega^(2 ( n - 1 )), dots.h, omega^(( n - 1 )(n - 1))) dot mat(delim: "[", p_0; p_1; p_2; dots.v; p_(n - 1)) $
+$ values = fourier(omega) coeffs $
 
-FFT 使用 $omega = e^(frac(2 i pi, n))$
+FFT 使用 $omega = e^(frac(2 i pi, n))$。
 
-$ mat(delim: "[", 1, 1, 1, dots.c, 1; 1, omega^1, omega^2, dots.h, w^(n - 1); 1, omega^2, omega^4, dots.h, omega^(2 ( n - 1 )); dots.v, , , dots.down, dots.v; 1, omega^(n - 1), omega^(2 ( n - 1 )), dots.h, omega^(( n - 1 )(n - 1)))^(- 1) dot mat(delim: "[", P(omega^0); P(omega^1); P(omega^2); dots.v; P ( omega^(n - 1) )) = mat(delim: "[", p_0; p_1; p_2; dots.v; p_(n - 1)) $
+$ fourier(omega)^(-1) values = coeffs $
 
 #strong[插值, Interpolation]
 
-$ mat(delim: "[", p_0; p_1; p_2; dots.v; p_(n - 1)) = 1 / n dot mat(delim: "[", 1, 1, 1, dots.c, 1; 1, omega^(- 1), omega^(- 2), dots.h, w^(- ( n - 1 )); 1, omega^(- 2), omega^(- 4), dots.h, omega^(- 2 ( n - 1 )); dots.v, , , dots.down, dots.v; 1, omega^(- ( n - 1 )), omega^(- 2 ( n - 1 )), dots.h, omega^(- ( n - 1 )(n - 1))) dot mat(delim: "[", P(omega^0); P(omega^1); P(omega^2); dots.v; P ( omega^(n - 1) )) $
+$ coeffs = frac(1, n) fourier(omega^(-1)) values $
 
-IFFT 等价于 FFT 使用 $omega = 1 / n dot e^(frac(- 2 i pi, n))$
+IFFT 等价于以 $omega^(-1) = e^(frac(-2 i pi, n))$ 为旋转因子执行 FFT，再将输出除以 $n$。
 
-下面是#emph[伪代码]. ==不确定是否要真算e==
+下面是#emph[伪代码]. #emph[不确定是否要真算 $e$]
 
 ```python
 def FFT(P):
@@ -102,8 +114,3 @@ def IFFT(P):
         y[j+n/2] = ye[j] - Omega^j * yo[j]
     return y
 ```
-
-
-
-
-

@@ -65,7 +65,7 @@
 ```
 
 
-![Windows 系统架构](../attach/img/os/win-arch.avif)
+![Windows 系统架构](../attach/img/os-win-arch.avif)
 
 ## 参考
 

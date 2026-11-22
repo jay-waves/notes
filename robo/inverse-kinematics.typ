@@ -135,7 +135,7 @@ to first order.
 
 == Cyclic-Coordiinate Descent (CCD)
 
-#image("../attach/img/robo/ccdik.webp")
+#image("../attach/img/robo-ccdik.webp")
 
 == Inverse Velocity Kinematics
 

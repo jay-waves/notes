@@ -25,11 +25,12 @@
 
 ## Workflow
 
-笔记库采用 Typst + Markdown 混合排版，最终输出格式为 html。模板见 [ypst-template](https://github.com/jay-waves/yst-template) 
-
-* [个人主页](https://jay-waves.cn)
-* [博客](https://jay-waves.cn/blogs)
-* [知识库](https://notes.jay-waves.cn)
+笔记库采用 Typst + Markdown 混合排版，最终输出格式为 html。
+1. Markdown 使用 [cmrak](https://github.com/jay-waves/cmrak) 
+2. Typst 使用 [ypst](https://github.com/jay-waves/ypst)
+3. 所有图片附件存放在独立的 [assets 分支](https://github.com/jay-waves/notes/tree/assets)。
+    我通常将它放在 `attach/img` 作为 GIT Worktree 使用。
+4. 欢迎参观我[个人主页](https://jay-waves.cn)。欢迎通过 Issues 和邮件和我交流。
 
 ## Guidelines
 
@@ -65,7 +66,6 @@
 - Go 代码使用 Google 风格.
 - C++ 代码使用标准库风格, 即全小写.
 - Python 使用 pep8-style 风格.
-
 - 避免过深缩进。
 - 函数不超过 20 行。
 - 函数式风格，默认纯函数和不可变数据，精简中间状态。
@@ -73,8 +73,6 @@
 - 立刻优化和测试性能，不要指望重构。
 - 较少不必要的细节，文档、注释、测试、分析集中在一起。
 - README 是集中索引，信息渐进式披露。
-
-> Keep it simple and stupid
 
 ### Charts
 
@@ -85,12 +83,13 @@
 
 ### Reference
 
-- 仓库整体使用 [CC-BY](license.md) 许可证，部分摘录文章或原创文章使用不同版权许可的，在文章开头标明
-- 引用格式：`[Bjarne Stroustrup, 2014, p22]`, `@yayvyn2012` 皆可，可缩写，完整信息存放在 `BIBLIO.bib` 文件中。
+- 仓库整体使用 [CC-BY](license.md) 许可证，部分摘录使用特殊版权许可的，在文章开头标明
+- 引用格式：`[Bjarne Stroustrup, 2014, p22]`, `@yayvyn2012` 皆可，可缩写。
+- 完整引用信息：`BIBLIO.bib` 文件中，以及文末 `Reference` 节。
 
 ### Attachments 
 
-* 图片附件按 `attach/img/<主题>/` 一级目录归档，并与引用它们的笔记一起提交。
+* 图片附件存放在 `attach/img/`，文件名以主题为前缀，并与引用它们的笔记一起提交。
 * 图片如有版权信息，同样需要著名来源, 形式如：
 
 ```html

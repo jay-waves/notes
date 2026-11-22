@@ -1,4 +1,4 @@
-#import "@local/ypst-template:0.1.0": template, sidenote
+#import "@local/ypst-template:0.1.0": template, sidenote, theorem, proof
 
 #show: template
 
@@ -10,9 +10,9 @@
 == 克莱姆 (Cramer) 方法
 克莱姆法则 (Cramer's Rule) 使用行列式来求解线性方程组.
 
-对于线性方程组: 
+对于线性方程组:
 
-$ 
+$
 cases(
 a_11 x_1 + a_12 x_2 + dots.c + a_(1 n) x_n = b_1,
 a_21 x_1 + a_22 x_2 + dots.c + a_(2 n) x_n = b_2,
@@ -21,39 +21,44 @@ a_(n 1) x_1 + a_(n 2) x_2 + dots.c + a_(n n) x_n = b_n,
 )
 $
 
-设系数矩阵 $A$ 的行列式 $D = | A | eq.not 0$, 则方程组有唯一解: $x_i = D_i / D$
+#theorem(numbering: none)[
+    设系数矩阵 $A$ 的行列式 $D = | A | eq.not 0$, 则方程组有唯一解: $x_i = D_i / D$
 
-其中 $D_i$ 是将系数矩阵 $A$ 的第 $i$ 列替换为常数列 $hat(b)$ 后的行列式. $ D_i = vmat(a_11, dots.c, b_1, dots.c, a_(1 n); a_21, dots.c, b_2, dots.c, a_(2 n); dots.v, , dots.v, , dots.v; a_(n 1), dots.c, b_n, dots.c, a_(n n)) $
+    其中 $D_i$ 是将系数矩阵 $A$ 的第 $i$ 列替换为常数列 $hat(b)$ 后的行列式. $ D_i = vmat(a_11, dots.c, b_1, dots.c, a_(1 n); a_21, dots.c, b_2, dots.c, a_(2 n); dots.v, , dots.v, , dots.v; a_(n 1), dots.c, b_n, dots.c, a_(n n)) $
+]
 
 只适合规模不大的方程, 并且要求系数矩阵非奇异.
 
 === 证明
-$ det(D_i) = det ( upright(bold(a))_1 , dots.h , upright(bold(b)) , dots.h , upright(bold(a))_n ) = det ( upright(bold(a_1)) , dots.h , x_1 upright(bold(a_1)) + dots.h + x_n upright(bold(a))_n , dots.h , upright(bold(a))_n ) $
 
-将行列式按第 $i$ 列展开:
+#proof[
+    $ D_i = det ( upright(bold(a))_1 , dots.h , upright(bold(b)) , dots.h , upright(bold(a))_n ) = det ( upright(bold(a_1)) , dots.h , x_1 upright(bold(a_1)) + dots.h + x_n upright(bold(a))_n , dots.h , upright(bold(a))_n ) $
 
-$  & det(D_i)\
- & = x_1 det ( upright(bold(a))_1 , dots.h , upright(bold(a_1)) , dots.h , upright(bold(a))_n ) + dots.h + x_i det ( upright(bold(a))_1 , dots.h , upright(bold(a))_i , dots.h , upright(bold(a))_n ) + dots.h\
- & = x_i det(A)\
- & = x_i D $
+    将行列式按第 $i$ 列展开:
 
-于是有: $ x_i = D_i / D $
+    $  & D_i\
+     & = x_1 det ( upright(bold(a))_1 , dots.h , upright(bold(a_1)) , dots.h , upright(bold(a))_n ) + dots.h + x_i det ( upright(bold(a))_1 , dots.h , upright(bold(a))_i , dots.h , upright(bold(a))_n ) + dots.h\
+     & = x_i det(A)\
+     & = x_i D $
+
+    于是有: $ x_i = D_i / D $
+]
 
 == 高斯 (Gauss) 消去法
 本质上两种方法都首先构建了一个增广矩阵:
 
 $ bmat(
-  a_11, dots.c, a_(1 n), b_1; 
-  dots.v, dots.down, dots.v, dots.v; 
-  a_(n 1), dots.c, a_(n n), b_n; 
+  a_11, dots.c, a_(1 n), b_1;
+  dots.v, dots.down, dots.v, dots.v;
+  a_(n 1), dots.c, a_(n n), b_n;
 ) $
 
 然后按行进行初等变化, 使得矩阵变为如下的形式:
 
 $ bmat(
-  1, dots.c, a'_(1 n), b'_1; 
-  #none, dots.down, dots.v, dots.v; 
-  upright(bold(0)), , 1, b'_n; 
+  1, dots.c, a'_(1 n), b'_1;
+  #none, dots.down, dots.v, dots.v;
+  upright(bold(0)), , 1, b'_n;
 ) $
 
 代回, 变化成下面的矩阵, 得到的即为向量 $upright(bold(x))$ 的解:
@@ -70,19 +75,19 @@ $ A x = L U x = L y = b $, 求解时, 先求 $y$, 然后求 $x$.
 
 对于 $ D o o l i t t l e$ 分解, $L$ 为单位下三角阵 (主对角元为1), $U$ 为上三角阵:
 
-$ 
-upright(bold(L)) = bmat(1, 0, 0, dots.h, 0; 
-  l_21, 1, 0, dots.h, 0; 
-  l_31, l_32, 1, dots.h, 0; 
-  dots.v, dots.v, dots.v, dots.down, 0; 
-  l_(n 1), l_(n 2), l_(n 3), dots.h, 1; 
+$
+upright(bold(L)) = bmat(1, 0, 0, dots.h, 0;
+  l_21, 1, 0, dots.h, 0;
+  l_31, l_32, 1, dots.h, 0;
+  dots.v, dots.v, dots.v, dots.down, 0;
+  l_(n 1), l_(n 2), l_(n 3), dots.h, 1;
 ) quad upright(bold(U)) = bmat(
-  u_11, u_12, u_13, dots.h, u_(1 n); 
-  0, u_22, u_23, dots.h, u_(2 n); 
-  0, 0, u_33, dots.h, u_(3 n); 
-  dots.v, dots.v, dots.v, dots.down, dots.v; 
-  0, 0, 0, dots.h, u_(n n); 
-) 
+  u_11, u_12, u_13, dots.h, u_(1 n);
+  0, u_22, u_23, dots.h, u_(2 n);
+  0, 0, u_33, dots.h, u_(3 n);
+  dots.v, dots.v, dots.v, dots.down, dots.v;
+  0, 0, 0, dots.h, u_(n n);
+)
 $
 
 对于 #emph[$C r o u t$ 分解], $L$ 为下三角阵, $U$ 为单位上三角阵:
@@ -130,7 +135,11 @@ $ upright(bold(A = D + L + U)) $, 其中, $D$ 是对角阵, $L , U$ 是严格三
 
 Jacobi 有一个额外的#strong[收敛定理]:
 
-#strong[若矩阵 $upright(bold(A))$ 是按行/按列严格占优阵] ($| a_(i i) | > sum_(i eq.not j) | a_(i j) |$), #strong[那么 Jacobi 迭代法必然收敛, 同时 $A$ 近似非奇异矩阵.]
+#theorem(numbering: none)[
+    若矩阵 $A$ 按行或按列严格对角占优，则 Jacobi 迭代法收敛，且 $A$ 非奇异。
+
+    按行占优的条件是 $abs(a_(i i)) > sum_(j != i) abs(a_(i j))$ 对每个 $i$ 成立。
+]
 
 #quote(block: true)[
 证明可以参考 #link("https://notes.jay-waves.cn/math/numerical/eigenvalue-problems.typ/")[盖尔圆盘定理].
@@ -143,9 +152,3 @@ GS 方法也有一个额外的#strong[收敛定理]: #strong[若 $A$ 为正定�
 
 === 逐次超松弛 (SOR) 迭代法
 …
-
-
-
-
-
-
