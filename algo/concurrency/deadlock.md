@@ -29,11 +29,14 @@ T2 始终等待 R
 
 ## 死锁的处理策略
 
-- 预防和避免死锁, 使死锁必要条件至少其一不成立
+- 预防死锁, 使死锁必要条件至少其一不成立
 - 已死锁, 死锁检测
 - 忽略死锁 (linux, windows 大多采用)
 
-由于资源需求难以预估, 资源请求频率高, 实际的 Linux 和 Windows 系统都没有采取**死锁避免**算法. 死锁发生概率较低, 操作系统通常采取姑息策略, 忽略死锁并鼓励进程竞争资源. 可以说, 操作系统将死锁检测和处理的责任下放到了应用程序, 让应用程序自己检查超时.
+由于资源需求难以预估, 资源请求频率高, 
+实际的 Linux 和 Windows 系统都没有采取**死锁避免**算法. 
+死锁发生概率较低, 操作系统通常采取姑息策略, 忽略死锁并鼓励进程竞争资源. 
+可以说, 操作系统将死锁检测和处理的责任下放到了应用程序, 让应用程序自己检查超时.
 
 ## 预防死锁
 
@@ -42,9 +45,91 @@ T2 始终等待 R
 - 静态资源分配, *使进程申请资源时不占有其他资源*. 如, 一次性申请所有资源, 或没有(占有)资源时才能申请.
 - 抢占已有资源. 如, 未申请成功进程释放其所有资源, 或允许部分资源被抢占.
 - 避免循环等待. 为所有资源预先编号, 并规定封锁排序, 所有事务按顺序申请封锁.
-- 避免循环等待. 银行家算法.
+- 动态资源分配. 银行家算法.
 
-## 银行家算法
+
+### 避免锁循环依赖 (按优先级顺序分配)
+
+Wait-Die 模式 
+* 设 P1 > P0。不论哪种模式，P1 不会先于 P0 死去。
+* P1 请求 P0 的锁，P1 Wait
+* P0 请求 P1 的锁，P0 Abort
+
+```py
+GrantedSet = {}   # X -> T
+WaitQueue = {}    # X -> [T]
+Priority = {"T1": 10, "T2": 5}
+StatusMap = {}    # T -> "Granted" / "Waiting" / "Aborted"
+
+
+def grant_next(X):
+    if X not in GrantedSet and WaitQueue.get(X):
+        T = WaitQueue[X].pop(0)
+        GrantedSet[X] = T
+        StatusMap[T] = "Granted"
+
+
+def abort(T):
+    StatusMap[T] = "Aborted"
+
+    for queue in WaitQueue.values():
+        if T in queue:
+            queue.remove(T)
+
+    for X in list(GrantedSet):
+        if GrantedSet[X] == T:
+            del GrantedSet[X]
+            grant_next(X)
+
+
+def lock_wait_die(T, X):
+    if GrantedSet.get(X) == T:
+        return
+
+    if X not in GrantedSet and not WaitQueue.get(X):
+        GrantedSet[X] = T
+        StatusMap[T] = "Granted"
+        return
+
+    holder = GrantedSet.get(X)
+
+    if holder is not None and Priority[T] > Priority[holder]:
+        WaitQueue.setdefault(X, []).append(T)
+        StatusMap[T] = "Waiting"
+    else:
+        abort(T)
+
+
+def unlock(T, X):
+    if GrantedSet.get(X) == T:
+        del GrantedSet[X]
+        grant_next(X)
+```
+
+Wound-Wait 模式 (P1>P0。P1 请求 P0 持有的锁，P0 Abort；P0 请求 P1，P0 Wait）
+
+```py
+def lock_wound_wait(T, X):
+    if GrantedSet.get(X) == T:
+        return
+
+    if X not in GrantedSet and not WaitQueue.get(X):
+        GrantedSet[X] = T
+        StatusMap[T] = "Granted"
+        return
+
+    holder = GrantedSet.get(X)
+
+    if holder is not None and Priority[T] > Priority[holder]:
+        abort(holder)  # 高优先级事务抢占低优先级事务
+        GrantedSet[X] = T
+        StatusMap[T] = "Granted"
+    else:
+        WaitQueue.setdefault(X, []).append(T)
+        StatusMap[T] = "Waiting"
+```
+
+### 银行家算法 
 
 如果分配资源的进程序列存在一个**安全序列**, 则系统处于**安全状态**. 安全序列定义为, 对进程序列 $<P_1, P_2, \cdots, P_n>$, 每个 $P_i$ 仍可申请的资源数 (当前需求量 $Need(P_{i})$, 等于进程声明的最大资源需求 $Max(P_{i})$, 减去当前持有的资源数 $Allocation(P_i)$) 不超过当前可用资源加上所有前序序列 $P_j$ 所持有的资源. 如果 $P_i$ 无法马上获得资源, 那么它等待所有前序 $P_j$ 结束返回资源.
 
@@ -54,3 +139,39 @@ T2 始终等待 R
 
 <img src="../attach/img/os-process-deadlock.avif" alt="" width="200">
 
+### 死锁检测 
+
+Wait-For Graph:
+
+```py
+# 假设 WaitQueue 并没有被 Wait-Die 等机制限制等待顺序。
+def build_wait_for():
+    G = Graph()
+
+    for X, queue in WaitQueue.items():
+        holder = GrantedSet.get(X)
+        if holder:
+            for T in queue:
+                G.add_edge(T, holder)
+
+    return G
+
+
+def lock_detect(T, X):
+    if GrantedSet.get(X) == T:
+        return "Granted"
+
+    if X not in GrantedSet and not WaitQueue.get(X):
+        GrantedSet[X] = T
+        StatusMap[T] = "Granted"
+        return "Granted"
+
+    WaitQueue.setdefault(X, []).append(T)
+    StatusMap[T] = "Waiting"
+
+    if build_wait_for().has_cycle():
+        abort(T)
+        return "Aborted"
+
+    return "Waiting"
+```

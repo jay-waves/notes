@@ -123,6 +123,10 @@ $
   theta^* = argmin_theta KL(q)
 $
 
+积分：
+
+$ integral f(x) dif x$
+
 复杂公式按推导步骤换行、缩进：
 
 $

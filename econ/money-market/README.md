@@ -17,10 +17,6 @@ flowchart TB
 
 一级市场 (primary market) 发行新证券，二级市场 (secondary market) 转让既有证券，。
 
-**经纪商 (Broker)** 撮合买卖双方，替用户执行交易；
-**做市商 (dealer)** 以自由账户买卖证券，以自身资产负债表（流动性）承接库存风险。
-基金经理受委托管理资产 (委托代理, principal-agent) 
-
 ## 市场风险
 
 * Credit Risk. Borrower may fail to repay
@@ -30,7 +26,12 @@ flowchart TB
 
 ## 交易
 
- 买价 (bid) 是别人愿意买的价格，卖价 (ask) 是别人愿意卖的价格。差价称为 **买卖差价 (bid-ask spread)**
+ 买价 (bid) 是别人愿意买的价格，卖价 (ask, offer) 是别人愿意卖的价格。差价称为 **买卖差价 (bid-ask spread)**
+ 中间价 (mid) 是两者中间值。
+
+**做市商 (dealer)** 以自由账户买卖证券，直接作为交易对手和付出流动性。也就是说，Dealer 直接付出
+Principal 高买低卖，赚取 Bid-ask spread.
+**经纪商 (broker)** 撮合买卖双方，作为 Agent/Intermediary 主要赚一个 Brokerage Fee.
 
  * **市价单 (market order)** 要求立即执行
  * **限价单  (limit order)** 限制可接受价格，但可能无法成交

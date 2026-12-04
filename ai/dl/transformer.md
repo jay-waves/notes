@@ -3,6 +3,14 @@
 
 $ J(theta) = 1/N sum_(i=1)^N ell(f_theta(x_i), y_i), quad theta <- theta - eta nabla_theta J. $
 
+Attention:
+* $Q$ Query 搜索的关键词
+* $K$ Key   每个文档的索引特征。 $Q\times K^\top$ 表示相关度
+* $V$ Value 文档真正包含的内容
+
+$$Attention(Q,K,V)=
+Softmax\left(\frac{QK^T}{\sqrt{d_k}}\right)V$$
+
 ## Transformer 
 
 gradient-based learning applied to document recognition 

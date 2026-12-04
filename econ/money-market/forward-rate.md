@@ -62,7 +62,7 @@ $$n \approx \frac{\text{Spot BPV}}{\text{Futures BPV}}\quad \text{Spot BPV} = N 
 
 购买时，需要参考合约允许的最小价格变动单位，称为 tick.
 
-## IRS (Interst rate swap, 利率互换)
+## IRS (Interst rate swap, 利率互换, 利率掉期)
 
 IRS 可以认为是多期利率互换 (FRA $\times$ N) , 和 FRA 主要区别是持续次数和覆盖时间。
 

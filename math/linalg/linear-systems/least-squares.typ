@@ -146,6 +146,17 @@ $ x^* = A^dagger b = A^top (A A^top)^(-1) b $
 
 $ A^dagger = V Sigma^dagger U^top $
 
+$ Sigma^dagger= mat(delim: "[", 1 slash sigma_(1),, ;, 1 slash sigma_(2), ;,, dots.down) $
+
+其中，如果 $sigma_i = 0$，该项直接记为 $0$ 
+
+$ J^(dagger)= sum_(i = 1)^(r) frac(1, sigma_(i))v_(i) u_(i)^top $
+
+虽然避免了除零问题，但是 $sigma$ 很小时，数值解还是不稳定。常见的解决方案是：*DLS (Damped Least
+Squares)* ，即不使用 $1/sigma_i$ ，改为使用  
+
+$ frac(sigma_(i), sigma_(i)^(2)+ lambda^(2)) $
+
 == 求最小二乘解
 
 #sidenote[

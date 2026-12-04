@@ -72,6 +72,8 @@ CD (Secondary Market) | $P_t = M / (1 + y_t \tau_r)$ | 按剩余期限和市场�
 a contract to but/sell an asset at a specified price on a future date.
 The underlying asset is usually: govn bonds, stock index, interest rates, commodity. 
 
+*Perpetual Futures (永续合约)* 
+
 [*FRA (Forward Rate Agreement)*](./forward-rate.md):  
 an OTC (场外交易) forward contract that locks in an interest rate for a future period. 
 

@@ -1,121 +1,137 @@
 
 ## Concurrency Control
 
-**并发控制保证[事务](data-security.md)的隔离性和一致性**. 数据库中, 并发控制通过三种手段实现: **锁, 时间戳和快照隔离**.
+**并发控制保证事务的隔离性和一致性**. 数据库中, 并发控制通过三种手段实现: 
+* [锁 (Locked-based)](./lock-based-cc.md)
+* 时间戳
+* [快照隔离 (Snap isolation, MVCC)](./mvcc.md)
 
-数据库**事务并发**中数据不一致性:
-1. **丢失修改**: 事务 T1 和事务 T2 读入同一数据并修改, 修改冲突导致一方修改丢失.
-2. **读脏数据**: T1 读取数据后, 该数据失效. 如 T2 之前修改过该数据, 在 T1  读取后, T2 之前的修改被撤销了, 导致 T1 已读取的数据失效.
-3. **不可重复读**: T1 前后两次读取某一项数据期间, T2 更新了数据, 导致 T1 两次读取时结果不一致.
+### 事务并发异常 (Concurrency Anomaly)
 
-数据库**事务**的隔离级别定义:
-1. 可串行化: 理想情况, 所有事务的并发操作等价于[串行操作](../../sec/software-analysis/thread-safety/happens-before.md).
+设 $A$ 代表 Abort，$C$ 代表 Commit。$R1$ 代表事务 $1$ 读取（默认是同一行)
+
+SQL-92:
+1. **Dirty writes**: W1->W2->A1->A2 覆盖未提交写入 (可能 A2 回滚失败)
+2. **Dirty reads**: W1->R2->A1 读取未提交数据
+3. **Non-repeatable reads**: R1->W2->C2->R1 两次读取结果不一致
+4. **phantom read (幻读)**: 同一个事务，两次执行相同范围查询，结果集的记录数量发生变化。（更关注一个集合而不
+    是单次提交). 一般需要给表更大范围加锁。
+
+[Berenson, 1995]:
+1. Lost Update R1->R2->W1->C1->W2->C2 后一次写入覆盖前一次写入。
+2. Write skew: 主要见于 MVCC，指两个事务读取相同的数据快照，但是修改不同行。虽然没有发生写写
+    冲突，但是可能违反默写业务约束。
+3. Read skew 两个事务读取了不同时间的数据快照，导致读出的数据彼此不一致
+
+### 隔离级别 (Isolation Level)
+
+事务的隔离级别: [^1]
+1. 可串行化: 理想情况, 事务的任意并发执行结果等价于串行执行结果.
 2. 可重复读: 只允许读取已提交的数据. 并且, 在同一个事务读取同一项数据期间, 其他事务不允许更新该数据项.
 3. 已提交读: 只允许读取已提交的数据. 但同一事务读取同一项数据期间, 其他事务允许更改该数据项并提交.
 4. 未提交读: 允许读取其他事务未提交的数据, 但不能写入其未提交数据. 由于其他事务随后可能回滚, 因此存在*读脏数据*. 是最低隔离性要求.
 
-| 隔离级别         |  丢失修改   | 脏读 | 不可重复读 | 幻读[^1] | 实现方法 |
-| ---------------- | --- | ---- | ---------- | -------- | -------- |
-| Read Uncommitted (RU) |  N   | Y    | Y          | Y        | ...      |
-| Read Committed (RC)   |  N   | N    | Y          | Y        |          |
-| Repeatable Read (RR)  |  N   | N    | N          | Y        |          |
-| Serializable     |  N   | N    | N          | N        |          |
+[^1]: 这部分可以参考并发安全、发生序、进程并发等章节。
 
-幻读 (phantom): 同一个事务，两次执行相同范围查询，结果集的记录数量发生变化。（更关注一个集合而不是
-单次提交). 一般需要给表更大范围加锁。
+按 SQL-92 的定义（不同数据库可能有出入):
 
-## 基础锁
+| | RU (Read uncommitted) | RC (Read Commited) | Repeatable Read (RR) | Serializable
+-----|----|-------------|--------------|--------------
+Dirty write | N | N | N | N
+Dirty read | Y | N | N | N
+Non-repeatable read | Y | Y | N | N
+Phantom Read | Y | Y | Y | N 
+Lost Update [^5] | Y | Y  | N | N
 
-读写锁详见 [thread-sync](../../os/proc/thread-sync.md)
+[^5]: Lost updates 不在 SQL-92 定义中，属于后来加上的。这里按 PostgreSQL 的支持来写。
 
-### X 锁
+数据库事务的任何隔离级别都不允许 Dirty Write，即必须满足 W1->C1->2 的写入提交顺序。
+如果存在 Dirty Write，数据库事务就不具备 Recoverability.
 
-X 锁, 又被称为*排他锁, 写锁*. 若事务 T 对数据 A 加上 X 锁, 则只允许 T 读取和修改 A. 在 T 释放 A 上的 X 锁之前, 其他事务不能读取和修改 A, 并且不能再对 A 加任何类型的锁.
+### 实现
 
-### S 锁
+以 PostgreSQL 为例，各个级别的实现方式：
+- RO (Read Only): 直接不允许修改
+- RU, RC: 每条 SQL 语句获取新快照, MVCC 
+- RR：整个事务使用同一快照 (snapshot isolation, SI)。比 SQL92 定义更强，防御 Phantom 和 Lost updates
+- Serializable: SSI (serializable snapshot isolation), 检测读写依赖
 
-S 锁, 又称*共享锁, 读锁*. 若事务 T 对数据 A 加上 S 锁, 则 T 可以读取 A, 但是不能修改 A. 在 T 释放 A 上的 S 锁之前, 其他事务可以读取 A, 可以对 A 加 S 锁, 但是不能修改 A, 也不能对 A 加 X 锁.
+常见数据库：默认都禁止 Dirty Write 和 Dirty Read 
+- PostgreSQL 默认 RC ，用 MVCC + Locking 实现。
+    - 可以配置为 SSI，RR 。
+- InnoDB 默认 RR ，用 MVCC + Locking 实现
+- DuckDB 默认用 SI ，用 MVCC + OCC 实现。但不保证 Write skew，也就是并非 serializable)
 
-### 三级封锁协议
+PostgreSQL SSI 模式通过 Write-Write Conflict 检测 Lost Update, 通过 Write-Read Conflict 
+检测 Write Skew.
 
-1. 一级封锁协议: 事务修改数据时, 必须先加 X 锁, 直到事务结束才释放.
-2. 二级封锁协议: 事务修改数据时, 必须先加 X 锁 (一级协议); 并且其他事务在读取数据前, 必须先对其加 S 锁, **读完后**即可释放 S 锁.
-3. 三级封锁协议: 事务修改数据时, 必须先加 X 锁 (一级协议); 并且其他事务在读取数据前, 必须先对其加 S 锁, 直到**事务结束**才释放 S 锁.
-
-<table>
-<tr>
-	<th></th>
-	<th colspan="2">X 锁</th>
-	<th colspan="2">S 锁</th>
-	<th colspan="3">一致性保证</th>
-</tr>
-<tr>
-	<th></th>
-	<th>操作结束释放</th>
-	<th>事务结束释放</th>
-	<th>操作结束释放</th>
-	<th>事务结束释放</th>
-	<th>不丢失修改</th>
-	<th>不读脏数据</th>
-	<th>可重复读</th>
-</tr>
-<tr>
-	<td>一级封锁协议</th> <td></td> <td>Y</td> <td></td> <td></td> <td>Y</td> <td></td> <td></td>
-</tr>
-<tr>
-	<td>二级封锁协议</th> <td></td> <td>Y</td> <td>Y</td> <td></td> <td>Y</td> <td>Y</td> <td></td>
-</tr>
-<tr>
-	<td>三级封锁协议</th> <td></td> <td>Y</td> <td></td> <td>Y</td> <td>Y</td> <td>Y</td> <td>Y</td>
-</tr>
-</table>
-
-## 两段锁协议
-
-2PL
-1. 扩展阶段: 对任何数据*读和写*之前, 事务先对其封锁.
-2. 收缩阶段: 释放一个封锁后, 事务不再申请和获得任何其他锁.
-
-遵循 2PL 协议并发执行的事务, 则其可串行化.
-
-Strict 2PL
-
-## 意向锁
-
-加锁粒度树: 加锁粒度越细, 系统并发性越高, 但效率越低 (开销越大).
+## TX Schedules
 
 ```
- database
-|        \
-关系R1     关系R2
-|    \       |    \
-元组...元组   元组...元组
+      +- Serializable -------------------------------------------+     
+      |                                                          |     
+      |     +- View Serializable --------------------------+     |    
+      |     |                                              |     |   
+      |     |     +- Conflict Serializable ----------+     |     |     
+      |     |     |                                  |     |     |     
+  +---+-----+-----+---------------------------+      |     |     |     
+  :   |     |     |       +------------+      :      |     |     |     
+  :   |     |     |       | Serial     |      :      |     |     |     
+  :   |     |     |       |            |      :      |     |     |     
+  :   |     |     |       +------------+      :      |     |     |     
+  :   |     |     +---------------------------+------+     |     |     
+  :   |     |                                 :            |     |     
+  :   |     +---------------------------------+------------+     |     
+  :   |                                       :                  |     
+  :   +---------------------------------------+------------------+     
+  : Cascadeless                               :                        
+  +-------------------------------------------+                        
 ```
 
-如果对一个节点加意向锁, 说明该节点的下层节点正在被加锁. 意向锁 (intention lock) 可以提高数据对象加锁时系统的检查效率, 因为系统不用再向下层扫描. 引入意向锁后, 申请封锁自粒度树上而下进行, 释放封锁自下而上进行.
+### Serial Schedule
 
-- 意向共享锁, Intent Share Lock, IS: 下层节点拟加 S 锁
-- 意向排他锁, Intent Exclusive Lock, IX: 下层节点拟加 X 锁.
-- 共享意向排他锁, Share Intent Exclusive Lock, SIX: 先加 S 锁, 再加 IX 锁.
+ont transaction at a time.
 
-锁相容矩阵:
+### Serializable Schedule
 
-| v 已获得锁 > 要加的锁 | S   | X   | IS  | IX  | SIX |
-| --------------------- | --- | --- | --- | --- | --- |
-| S                     | Y   | N   | Y   | N   | N   |
-| X                     | N   | N   | N   | N   | N   |
-| IS                    | Y   | N   | Y   | Y   | Y   |
-| IX                    | N   | N   | Y   | Y   | N   |
-| SIX                   | N   | N   | Y   | N   | N    |
+S is serializable if S is equivalent to any serial schedule.
 
-锁强度: $X>SIX> S\simeq IX >IS$
+#### View Serializable Schedule
 
-## 乐观锁与悲观锁
+属于 Serializable 但是不属于 View Serializable (不存在等价的完全串行调度): [^2]
 
-version 字段
+[^2]: COW book 的 Serializable 定义是比较松的，读数不一样但是最终数据状态一样，也被认为是 Serializable。
 
-FOR UPDATE 如何锁定记录
+```
+T1: R1(X), W1(Y=1)
+T2: R2(Y), W2(X=2)
+```
 
-## 锁粒度
+属于 View Serializable，但是不属于 Conlict Serilizable:
+```
+T1: W1(X=1) -------- W1(X=3)
+T2:       W2(X=2)
 
-FOR UPDATE, FOR NO KEY UPDATE, FOR SHARE, FOR KEY SHARE 
+Schedule:
+W1(X=1), W2(X=2), W1(X=3)
+```
+
+#### Conflict Serializable Schedule
+
+S is conflict serializable if: 
+    Every pair of conflicting actions in S and some serial schedule is ordered the same way
+
+Conflict serializable 的优势是有一种简单的判定算法：Dependency Graph.
+
+### Recovery Schedule
+
+### Cascadeless Schedule
+
+```
+T1: W(X)
+T2: R(X), W(Y)
+T3: R(X)
+```
+
+如果 T1 撤销，造成 T2 撤销，进而造成 T3 撤销。
+
