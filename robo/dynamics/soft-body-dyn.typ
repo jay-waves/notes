@@ -50,6 +50,8 @@ Robot sknning:
 - finit elemnt method (FEM). (Continuum Model). 将物体划分为单元，求每个单元的应力和形变
 - position-based dynamics (PBD). 不直接求解物理力，而是通过约束 (constraints) 直接修正粒子位置
 
+总的来说，PBD 的视觉稳定性更好，FEM 则是更准确的物理模型。
+
 $ rho frac(partial^(2) vb(u), partial t^(2)) = nabla dot vb(sigma) + rho vb(b) $
 
 - $rho$ 密度 Density 
@@ -83,7 +85,7 @@ PBD 的*简单距离约束主要就是指维持 Reset Length*.
 
 用两个顶点的预测位置得出预测距离 $l_(i j) = vb(p)_i - vb(p)_j$ ，得到距离误差和方向向量：
 
-$ C_（i j) = l_(i j) - L_(i j) $
+$ C_(i j) = l_(i j) - L_(i j) $
 
 $ vb(n)_(i j) = vb(d)_(i j) / l_(i j) $
 
@@ -180,7 +182,7 @@ $K$ 是一个归一化参数 normalization，用于保证 Kernel 在空间上积
 
 #image("../../attach/img/robo-pbf-kernel.webp", width: 30%)
 
-约束是粒子之间的密度不可压缩 (incompressibility constraint) $ C_i(x)=rho_i/rho_0 - 1 $ 
+约束是粒子之间的密度不可压缩 (incompressibility constraint) $ C_i (x)=rho_i/rho_0 - 1 $ 
 
 其中 $rho_0$ 是目标静止密度 (rest density)，$rho_i$ 是粒子附近的流体密度。
 
@@ -219,10 +221,109 @@ FEM (finite element method)
 
 #image("../../attach/img/robo-fem.webp", width: 40%)
 
-= Energy
+假设四面体有四个顶点，静止时 $X_i$ ，变形后 $x_i$ ，构建三条边向量：
 
-== Strain Energy
+$ D_(m)= mat(delim: "[", X_(2)- X_(1), X_(3)- X_(1), X_(4)- X_(1)) $
 
-== Dirichlet Energy
+$ D_(s)= mat(delim: "[", x_(2)- x_(1), x_(3)- x_(1), x_(4)- x_(1)) $
 
-== As-constant-as-possible energy 
+求线性变换 (形变梯度, Deformation Gradient) 使得：
+
+$ F D_(m)= D_(s) $
+
+ $ F = D_(s)D_(m)^(- 1) $
+
+$det (F)= frac(V_(m), V_(m))$ 表示变形前后的体积变化，$det(F) > 1$ 代表体积膨胀。
+
+对于连续材料，用 $phi(X)$ 表示材料点 $X$ 变形后的当前位置，对于附近的微小位移，有
+
+$ phi (X + delta X) approx phi (X)+ F(X) delta X,quad F = frac(partial phi, partial X) $
+
+这里将连续材料离散为四面体 Mesh，每个 Mesh 内使用线性变换近似变形。
+
+== Energy 
+
+在连续介质力学中，材料发生形变后会存储弹性势能 (Elastic Energy)。$Psi(F)$ 指材料的应变能
+密度 (strain energy density)，描述形变所产生的单位体积能量。 $Psi (F)= frac(d E, d V_(0))$。
+
+$F$ deformation gradient, $lr(||A||)_F = sqrt(sum_(i,j) |a_(i j)|^2)$ Frobenius norm. 
+
+Starin energy U (应变能) 初始时：
+
+$ U = integral_(Omega_(0)) Psi (F)thin d V_(0) $
+
+=== Dirichlet Energy
+
+希望所有边都缩短到零。其中 $F=0$ 时能量最小；材料越拉伸，能量越大。
+
+$ E(F)= k/2bar.v.double F bar.v.double_(F)^(2) $
+
+=== ACAP (As-close-as-possible)
+
+希望材料尽可能恢复到原始状态。$F=I$ 时没有形变，能量为零。
+
+$ E(F)= k/2bar.v.double F - I bar.v.double_(F)^(2) $
+
+=== StVK (Saitn Venant-Kirchhoff)
+
+希望保持局部长度和角度不变。当 $F=I$ 和 $F=R$ 时，$C=I$，能量为零。
+
+$ E(F)= 1/2bar.v.double F^(T)F - I bar.v.double_(F)^(2) $
+
+其中 $C = F^top F$ 是 Cauchy-Green 变形张量，用于描述材料中向量的长度变化：
+
+对于材料中的微小向量的变形： $delta x = F delta X$ 
+
+$ | delta x |^(2) 
+  & = delta x^(T) delta x \ 
+  & = (F delta X)^(T)(F delta X) \ 
+  & = delta X^(T)F^(T)F delta X = delta X^T C delta X
+$
+
+*C 还有一个性质是消除旋转*，考虑 Polar Decomposition $F = R U$ (R, Rotation; U Stretch)
+
+$ C & = F^(T)F \ & = (R U)^(T)(R U) \ & = U^(T)R^(T)R U \ & = U^(2) $
+
+推论：$R$ 可以由 $C$ 求得：
+
+$ R=F C^(-1/2)=F(F^T F)^(-1/2) $
+
+=== ARAP (As-rigid-as-possible)
+
+希望局部形变尽可能接近选转，而不进行剪切或拉伸，保持局部刚性。$F=R$ 时能量为零。
+
+$ E(F)= min_(R in S O(3)) bar.v.double F - R bar.v.double_(F)^(2) $
+
+== Neo-Hookean Model
+
+用于描述橡胶等材料的大变形弹性行为。同样是衡量材料发生形变时，应该存储多少弹性能量。
+
+$ Psi (F)= mu/2(op("tr") C - 3) - mu ln J + lambda/2(ln J)^(2) $
+
+- $"tr"C$ 描述局部角度和长度变化
+- $J = det(F) > 0$ 描述局部体积变化
+- $lambda/2(ln J)^(2)$ 描述体积变化产生的能量
+
+== Isotropic Materials 
+
+An isotropic material has the same mechanical properties in every direction.
+
+对于各向同性材料，能量可以标识为：
+
+$ Psi (F)= hat(Psi) (I_(1),I_(2),I_(3)) $
+
+$ I_(1)&= op("tr") (C) = sigma_1^2 +sigma_2^2 + sigma_3^2 \
+
+  I_(2)&= 1/2[(op("tr") C)^(2)- op("tr") (C^(2))] 
+    = sigma_(1)^(2) sigma_(2)^(2)+ sigma_(2)^(2) sigma_(3)^(2)+ sigma_(3)^(2) sigma_(1)^(2)  \
+
+ I_(3)&= det (C)= J^(2) =  sigma_(1)^(2) sigma_(2)^(2) sigma_(3)^(2) = J^2 = "det"(F)^2 $
+
+由于 $C$ 可以消除旋转，因此用于构造各向同性材料的势能。记 $C$ 有三个特征值 $sigma_1^2, sigma_2^2, sigma_3^2$ ,
+其中 $sigma_i$ 也是 $F$ 的三个奇异值，成为*主伸长比 (Principal Stretches)*.
+
+$ C = F^(T)F = V Sigma^(2)V^(T) $
+
+对于各向同性的超弹性材料，由于旋转不会改变能量，所以 $Psi(F)$ 实际取决于奇异值：
+
+$ Psi (F)= Psi (U Sigma V^(T)) = Psi(Sigma) = hat(Psi) (sigma_(1), sigma_(2), sigma_(3)) $

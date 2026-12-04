@@ -30,12 +30,116 @@ $$\min_{\tilde V_B}
 
 ## Blendshapes
 
-Blendshape 和之前的 Motion blending 思路是类似的，先加权混合表情，再 IK 修正约束。
+Blendshape 和之前的 Motion blending 思路是类似的，先加权混合表情，再 Face IK 修正约束。
 
-### Face IK
+### Hand-based Deformation
+
+基于控制手柄的网络变形 (Mesh Editing) ，用户指控制少数控制点 Handles，算法负责求出网格变化。
+
+假设网格：
+
+$$X=
+\begin{bmatrix}
+x_1\\x_2\\\vdots\\x_n
+\end{bmatrix}$$
+
+其中 $P$ 是用户指定的位置；$H$ 是选择矩阵，用于提取被选中的 Handles，$E(X)$ 是 Deformation Energy:
+
+$$\min_X E(X) \quad \text{s.t.}\quad HX=P$$
+
+在 Blendshapes 中，选取一个中性人脸 $X_0$ ，以及多个表情变形 $B=[B_1,B_2,\ldots,B_m]$, 
+新人脸为：
+
+$$X = X_0 + B w$$
+
+同时需要用户拖动几个 Handles 控制点，来达到目标位置 y，即 
+
+$$H(X_0+Bw) \approx y$$ 
+
+于是构造整体的优化目标：
+
+是可以构造：
+
+$$\min_w
+\underbrace{\|H(X_0+Bw)-y\|^2}_{\text{手柄跟踪误差}}
++
+\lambda
+\underbrace{\|w-w_{\mathrm{prev}}\|^2}_{\text{时间平滑项}}$$
+
+在视频中，进一步引入相机投影 (Camera Projection) $\Pi$ 和姿态 $R, p$ :
+
+$$\min_w \left\| \Pi(R\times H(x_0+Bw)+p)-u \right\|^2 + \lambda\|w-w_{\mathrm{prev}}\|^2$$
 
 ## Eigenfaces (特征脸)
 
+## Face Capture (face reconstruction)
+
+* Geomtetric Stereo 利用不同相机视角 (Monocular, Stereo)
+* Diffuse Photometric Stereo 漫反射光照变化
+* Specular Photometric Stereo 镜面反射高光
+* Polarization 利用光的偏振特性
+
+Geometric Stereo 直接用几何视差恢复深度；而光照方法则恢复表面法向量，进一步重建三维形状。
+
+**l, r , v, n 分别代表 光照方向（指向光源, Light）、反射方向、观察视角（View）、法向 (Sutface normal)。
+四个单位向量都从反射点出发**。
+
+### Diffuse Photometric Stereo 
+
+考虑 Lambertian Diffuse Relection:
+
+$$I=\rho\max(0,n\cdot l),\quad n\cdot l = \cos \theta $$
+
+$I$ 是图像中测量的亮度，$\rho$ 是漫反射反照率 Albedo, 
+
+$$\begin{aligned}
+I_1&=\rho n\cdot l_1\\
+I_2&=\rho n\cdot l_2\\
+I_3&=\rho n\cdot l_3
+\end{aligned}$$
+
+$$\rho n=L^{-1}I,\quad \|n\|=1$$
+
+其中 $L$ 就是光源方向组成的矩阵，$I$ 是不同光源照射下，摄像机测量的亮度。
+
+在实践中，通常光源数多余 $L$ 的秩，因此用最小二乘求解：
+
+$$g=\arg\min_g\|Lg-i\|^2$$
+
+### Specular Photometric Stereo 
+
+镜面发射的公式：
+
+$$I_s=k_s\max(0,r\cdot v)^m,\quad r=2(n\cdot l)n-l$$
+
+
+设光线方向 $l$ ，以及观察方向 $v$ (View Direction)
+ 
+$$n=\frac{l+v}{\|l+v\|}$$
+
+<img src="../../attach/img/robo-photo-stereo.webp" alt="https://en.wikipedia.org/wiki/Photometric_stereo">
+
+### Polarization (偏振)
+
+偏振片 (Polarizer) 用来筛选光的偏振方向，从而区分镜反射和漫反射。
+Polarzier 在光源前面放置，Analyzer 在相机前面放置。
+
+<img src="../../attach/img/robo-polarization.webp" width=40%>
+
+<img src="../../attach/img/robo-polarizer.webp" width=40%>
+
+* Parallel Polarization: Polarzier 和 Analyzer 方向相同，主要通过镜面反射光和漫反射的去偏振部分
+* Cross Polarization: Polarzier 和 Analyzer 方向垂直，挡住大部分镜面反射光，漫反射可通过。[^1]
+
+[^1]: Malus's Law. $I=I_0\cos^2\theta$ 其中 $theta$ 是入射偏振方向和 Analyzer 方向的夹角。
+
+$$I_{\parallel}=I_d+I_s,\quad I_\perp \approx l_d$$
+
+于是： $I_s \approx I_\parallel - I_perp$
+
+### Position-Normal Fusion 
+
+除了法向量，再通过一些粗略 3D 点位置，来构建更准确 3D Mesh。(混合方案)
 
 ## 3DMM
 

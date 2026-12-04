@@ -78,4 +78,6 @@ $$r_t=w_p(d_t-d_{t+1})
 * $-C\mathbf{1}_{collision}$ 碰撞惩罚
 * $-w_s\|a_t-a_{t-1}\|^2$ 平滑性惩罚。避免突然转向。
 
- 
+一般 RL 方法：计算从当前 $t$ 开始的所有未来奖励的折现。
+
+$$\pi^*=\arg\max_\pi E\left[\sum_{t=0}^{T}\gamma^t r_t\right]$$
