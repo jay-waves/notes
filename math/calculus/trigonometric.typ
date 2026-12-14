@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, theorem, proof
 
-#show: template
+#import "../MATH.typ": math-rules, theorem, proof
+#show: math-rules
 
 #let cis(t) = $cos(t) + i sin(t)$
 

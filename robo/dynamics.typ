@@ -1,5 +1,8 @@
 
-#import "@local/ypst-template:0.1.0": template, sidenote, theorem
+#import "@local/ypst-template:0.1.0": template, sidenote
+#import "@preview/ctheorems:1.1.3": thmplain, thmproof, thmrules
+#show: thmrules
+#let theorem = thmplain("theorem", "定理")
 
 #set document(title: [机器人动力学], keywords: ("robotics", "dynamics"))
 #show: template

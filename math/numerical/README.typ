@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, sidenote, definition
 
-#show: template
+#import "../MATH.typ": math-rules, definition
+#show: math-rules
 
 计算机只能完成加减乘除运算, 并且精度有限.
 

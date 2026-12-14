@@ -1,5 +1,5 @@
-#import "@local/ypst-template:0.1.0": template, definition, theorem
-#show: template
+#import "../../MATH.typ": math-rules, definition, theorem
+#show: math-rules
 
 = 数列通项的特征根
 

@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, definition, theorem, proof
 
-#show: template
+#import "../MATH.typ": math-rules, definition, theorem, proof
+#show: math-rules
 
 #definition(numbering: none)[
     排列数：从 $n$ 个元素中选取 $k$ 个元素，并排列

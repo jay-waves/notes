@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, definition, lemma, theorem, proof, sidenote
 
-#show: template
+#import "../../MATH.typ": math-rules, definition, theorem, lemma, proof
+#show: math-rules
 
 = 作为向量空间的扩域
 

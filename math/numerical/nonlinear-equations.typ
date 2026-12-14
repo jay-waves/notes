@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, theorem, definition
 
-#show: template
+#import "../MATH.typ": math-rules, definition, theorem
+#show: math-rules
 
 = 非线性方程的迭代解法
 

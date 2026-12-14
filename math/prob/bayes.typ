@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, theorem
 
-#show: template
+#import "../MATH.typ": math-rules, theorem
+#show: math-rules
 
 #let given(event, evidence) = $P(event | evidence)$
 #let posterior(event, evidence, total) = $frac(given(evidence, event) P(event), total)$

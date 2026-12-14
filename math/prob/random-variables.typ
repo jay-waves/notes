@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, definition
 
-#show: template
+#import "../MATH.typ": math-rules, definition
+#show: math-rules
 
 随机试验的每个可能结果称为#strong[样本点] $omega$, 由一个样本点构成的事件称为#strong[基本事件]. #strong[样本空间,即基本事件空间]由全体样本点构成, 称为 $Omega = lr({omega})$. #strong[随机事件]由若干个样本点构成, 是 $Omega$ 的子集, 一定发生的事件称为#strong[必然事件], 称为 $Omega$; 不可能发生的事件称为#strong[不可能事件], 称为 $nothing$.
 

@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, definition, theorem
 
-#show: template
+#import "../../MATH.typ": math-rules, definition, theorem
+#show: math-rules
 
 #let inner(u, v) = $lr(⟨u, v⟩)$
 

@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, theorem, lemma, corollary, proof, sidenote
 
-#show: template
+#import "../../MATH.typ": math-rules, theorem, lemma, corollary, proof
+#show: math-rules
 
 #let GF(x) = $upright("GF")(#x)$
 #let ZZ = $bb(Z)_p$
@@ -111,13 +111,10 @@ $ GF(p^m)[x] / (f(x)) tilde.eq GF(p^n). $
   所以问题等价于证明: 素域存在任意阶不可约多项式.
 ]
 
-#sidenote[
+
   #lemma[
     素域 $#FF$ 上总能找到任意 $n$ 阶不可约多项式.
-  ]
-][
-  这里遇到了“Frobenius 映射、有限域存在性、不可约多项式存在性”的循环证明. 现在倾向于“不可约多项式的存在性”是更基础的代数结果, 是前两者的原因而不是结果.
-]
+  ]#footnote[这里遇到了“Frobenius 映射、有限域存在性、不可约多项式存在性”的循环证明. 现在倾向于“不可约多项式的存在性”是更基础的代数结果, 是前两者的原因而不是结果.]
 
 #proof[
   由前述推论可知, $K = {x | x^(p^n) = x}$ 是分裂域, 并且有阶 $p^n$.

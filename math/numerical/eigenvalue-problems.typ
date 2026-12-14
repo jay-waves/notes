@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, sidenote, definition, theorem, proof, corollary
 
-#show: template
+#import "../MATH.typ": math-rules, definition, theorem, corollary, proof
+#show: math-rules
 
 = 特征值求解问题
 

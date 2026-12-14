@@ -1,7 +1,7 @@
-#import "@local/ypst-template:0.1.0": template, definition, theorem, corollary, proof
 
 #set document(title: [行列式])
-#show: template
+#import "../MATH.typ": math-rules, definition, theorem, corollary, proof
+#show: math-rules
 
 == 行列式等值变换
 

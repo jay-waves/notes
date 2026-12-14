@@ -1,6 +1,4 @@
-#import "@local/ypst-template:0.1.0": template, sidenote
 
-#show: template
 
 #quote(block: true)[
 参考: #link("https://www.bilibili.com/video/BV1za411F76U/?vd_source=389ad1f24e143504d05c538916c8c532")[Introduction to FFT, Reducible]

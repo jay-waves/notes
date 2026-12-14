@@ -1,7 +1,7 @@
-#import "@local/ypst-template:0.1.0": template, definition, theorem, proof
 
 #set document(title: [实数域椭圆曲线运算])
-#show: template
+#import "../../MATH.typ": math-rules, definition, theorem, proof
+#show: math-rules
 
 #let GF(x) = $upright("GF")(#x)$
 #let EC(a, b) = $upright("EC")(#a, #b)$

@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, sidenote, theorem, proof
 
-#show: template
+#import "../MATH.typ": math-rules, theorem, proof
+#show: math-rules
 
 #let bmat(..args) = $mat(delim: "[", ..args)$
 #let vmat(..args) = $mat(delim: "|", ..args)$

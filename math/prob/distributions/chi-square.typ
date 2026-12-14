@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, definition
 
-#show: template
+#import "../../MATH.typ": math-rules, definition
+#show: math-rules
 
 #let normal = $N(0, 1)$
 #let chisq(nu) = $chi^2_nu$

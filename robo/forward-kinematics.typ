@@ -1,6 +1,9 @@
 #import "@local/ypst-template:0.1.0" as theme 
 
-#import theme: template, sidenote, theorem
+#import theme: template, sidenote
+#import "@preview/ctheorems:1.1.3": thmplain, thmproof, thmrules
+#show: thmrules
+#let theorem = thmplain("theorem", "定理")
 
 #set document(
   title: "机器人运动学",

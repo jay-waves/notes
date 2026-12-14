@@ -1,5 +1,5 @@
-#import "@local/ypst-template:0.1.0": template, theorem
-#show: template
+#import "../../MATH.typ": math-rules, theorem
+#show: math-rules
 
 #let rank = math.op("rank")
 #let ker = math.op("ker")

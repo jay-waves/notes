@@ -1,7 +1,7 @@
-#import "@local/ypst-template:0.1.0": template, sidenote, definition, theorem, proof
 
 #set document(title: [矩阵运算])
-#show: template
+#import "../MATH.typ": math-rules, definition, theorem, proof
+#show: math-rules
 
 #let bmat(..arg) = $mat(delim: "[", ..arg)$
 #let vec(x) = $upright(bold(#x))$
@@ -30,22 +30,16 @@ $
 $ bmat(1; 0) dot x_1 + bmat(0; 1) dot x_2 = bmat(x_1; x_2) $
 
 
-#sidenote[
-  可以发现矩阵 $A = [ vec(alpha) \, vec(beta) ]$ 将基底变换为 $alpha = ( a \, c )$ 和 $beta = ( b \, d )$, 张成 (线性组合成) 子空间记为 $bb(C) ( A )$. 注意, $x \, med y$ 仍是新基底下的坐标, 而新基底 $alpha = ( a \, c )$ 和 $beta = ( b \, d )$ 是用单位基底表示的.
-][
-  除了#link("https://notes.jay-waves.cn/math/linalg/vectors/change-of-basis.typ/")[空间基底变换]过程,
-  线性变换的另一个形象体现是#link("https://notes.jay-waves.cn/math/linalg/congruence.typ/")[二次型形状变换], 本质也是基底变换.
-]
+
+  可以发现矩阵 $A = [ vec(alpha) \, vec(beta) ]$ 将基底变换为 $alpha = ( a \, c )$ 和 $beta = ( b \, d )$, 张成 (线性组合成) 子空间记为 $bb(C) ( A )$. 注意, $x \, med y$ 仍是新基底下的坐标, 而新基底 $alpha = ( a \, c )$ 和 $beta = ( b \, d )$ 是用单位基底表示的.#footnote[除了#link("https://notes.jay-waves.cn/math/linalg/vectors/change-of-basis.typ/")[空间基底变换]过程,
+  线性变换的另一个形象体现是#link("https://notes.jay-waves.cn/math/linalg/congruence.typ/")[二次型形状变换], 本质也是基底变换.]
 
 #image("../../attach/img/linalg-linear-transformation.webp", width: 60%)
 
 $A_(n times n)$不一定是满秩的, 即其描述的新基底无法张成n维空间. 这种降维有一个生动的例子: 沿着平面内一条直线旋转平面, 垂直纸面时, 平面降维为了一条直线.
 
-#sidenote[
-  此时 $A dot.op x = 0$ 的解空间是零空间 $bb(N) ( A )$. 在 $bb(R)^n$ 上, $bb(N) ( A )$ 和 $bb(C) ( A^T )$ 相互正交. 这是从列空间来理解矩阵.
-][
-  参见 #link("https://notes.jay-waves.cn/math/linalg/linear-systems/linear-system-solutions.typ/")[线性方程组的解的结构]。
-]
+
+  此时 $A dot.op x = 0$ 的解空间是零空间 $bb(N) ( A )$. 在 $bb(R)^n$ 上, $bb(N) ( A )$ 和 $bb(C) ( A^T )$ 相互正交. 这是从列空间来理解矩阵.#footnote[参见 #link("https://notes.jay-waves.cn/math/linalg/linear-systems/linear-system-solutions.typ/")[线性方程组的解的结构]。]
 
 以上是从列空间角度去理解矩阵:
 

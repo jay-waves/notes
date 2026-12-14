@@ -1,6 +1,5 @@
-#import "@local/ypst-template:0.1.0": template, theorem, proof
-
-#show: template
+#import "../../MATH.typ": math-rules, theorem, proof
+#show: math-rules
 
 #let point = $vec(x, y, z)$
 #let base = $vec(x_0, y_0, z_0)$

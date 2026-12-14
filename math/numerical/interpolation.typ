@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, corollary, proof, theorem, definition
 
-#show: template
+#import "../MATH.typ": math-rules, definition, theorem, corollary, proof
+#show: math-rules
 
 Title: 插值与多项式逼近问题
 

@@ -35,6 +35,8 @@ Principal 高买低卖，赚取 Bid-ask spread.
  * **市价单 (market order)** 要求立即执行
  * **限价单  (limit order)** 限制可接受价格，但可能无法成交
 
+Bid 一般低于 Ask/Offer，其价差 Spread 代表了交易成本 (做市难度)。当 Bid-Ask Spread 较大时，说明目前流动性风险比较高。
+
 ## Money Market
 
 The money market is the term used to include all **short-term, low risk & highh Liquidity** financial 

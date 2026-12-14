@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, definition, proof
 
-#show: template
+#import "../../MATH.typ": math-rules, definition, proof
+#show: math-rules
 
 #let mass(k) = $frac(lambda^k, k!) e^(-lambda)$
 

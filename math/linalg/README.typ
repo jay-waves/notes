@@ -1,7 +1,5 @@
-#import "@local/ypst-template:0.1.0": template, sidenote
 
 #set document(title: [矩阵关系])
-#show: template
 
 = 目录
 
@@ -47,7 +45,7 @@
   ),
 )
 
-#sidenote[
+
   #table(
     columns: 5,
     table.header(
@@ -58,12 +56,9 @@
       [不变量],
     ),
     ..rows.flatten(),
-  )
-][
-  矩阵等价，详见 #link("https://notes.jay-waves.cn/math/linalg/equivalence.typ/")[矩阵等价],\
+  )#footnote[矩阵等价，详见 #link("https://notes.jay-waves.cn/math/linalg/equivalence.typ/")[矩阵等价],\
   矩阵相似，详见 #link("https://notes.jay-waves.cn/math/linalg/similarity.typ/")[矩阵相似],\
-  矩阵合同，详见 #link("https://notes.jay-waves.cn/math/linalg/congruence.typ/")[矩阵相合]
-]
+  矩阵合同，详见 #link("https://notes.jay-waves.cn/math/linalg/congruence.typ/")[矩阵相合]]
 
 #image("../../attach/img/math-mat-relation.webp", width: 60%)
 

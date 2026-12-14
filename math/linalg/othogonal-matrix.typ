@@ -1,5 +1,5 @@
-#import "@local/ypst-template:0.1.0": template, sidenote, definition, theorem
-#show: template
+#import "../MATH.typ": math-rules, definition, theorem
+#show: math-rules
 
 = 正交矩阵
 
@@ -22,14 +22,11 @@ $
 
 = 酉矩阵
 
-#sidenote[
+
   #definition(numbering: none)[
     酉矩阵（幺正矩阵，Unitary Matrix）是满足 $U^H U = U U^H = I_n$ 的复方阵，
     等价地，$U^(-1) = U^H$。
-  ]
-][
-  $A^H$ 共轭矩阵是指：对每个复数取共轭，再转置矩阵。
-]
+  ]#footnote[$A^H$ 共轭矩阵是指：对每个复数取共轭，再转置矩阵。]
 
 #theorem(numbering: none)[
     酉矩阵 $U$ 的每个特征值均满足 $abs(lambda_i) = 1$，且 $abs(det U) = 1$。

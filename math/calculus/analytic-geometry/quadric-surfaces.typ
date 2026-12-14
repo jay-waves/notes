@@ -1,6 +1,3 @@
-#import "@local/ypst-template:0.1.0": template
-
-#show: template
 
 #figure(
     image("../../../attach/img/math-quadratic-surface-1.webp"),

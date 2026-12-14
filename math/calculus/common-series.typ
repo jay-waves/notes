@@ -1,6 +1,5 @@
-#import "@local/ypst-template:0.1.0": template, definition, theorem
-
-#show: template
+#import "../MATH.typ": math-rules, definition, theorem
+#show: math-rules
 
 == 调和级数
 $ H = sum_(k = 1)^oo 1 / k . $

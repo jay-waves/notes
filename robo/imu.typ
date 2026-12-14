@@ -1,5 +1,9 @@
 #import "@local/ypst-template:0.1.0" as theme
-#import theme: theorem, definition
+
+#import "@preview/ctheorems:1.1.3": thmplain, thmproof, thmrules
+#show: thmrules
+#let theorem = thmplain("theorem", "定理")
+#let definition = thmplain("definition", "定义")
 
 #set document(
   title: [IMU Driven Systems],

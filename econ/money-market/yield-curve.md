@@ -21,7 +21,7 @@ $$D_{i} = \frac{D_{i-1}}{1+F_i \alpha_i}$$
 
 Par swap:
 
-$$K \sum_i \alpha_i D_i = 1- D_n$$
+$$K \sum_i \alpha_i D_i = D_0- D_n = 1 - D_n$$
 
 $$D_n=\frac{1-K\sum_{i=1}^{n-1}\alpha_iD_i}{1+K\alpha_n}$$
 

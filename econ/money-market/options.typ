@@ -327,7 +327,22 @@ $
   ,quad Theta =-S e^(-q tau)phi(d_1)sigma/(2sqrt(tau))-r K e^(-r tau)Phi(d_2)+q S e^(-q tau)Phi(d_1)
 $
 
-=== Delta Hedging
+=== Delta/Gamma Hedging
+
+对冲的目标是消除 Portfolio 对 $dif S$ 的敏感性，包括一阶 $Gamma$ 和二阶 $Delta$。
+*一般做法是，用期权消除 $Gamma$ ，然后用股票消除剩余的 $Delta$*。光靠股票自己不能消除 $Gamma$
+
+- 原期权组合： $Delta_P, Gamma_P$
+- 买入的对冲期权：$Delta_H, Gamma_H$ ，数量为 $n_H$
+- 买入的股票有: $V = S, Delta = 1, Gamma = 0$ ，数量为 $n_S$ 
+
+对冲期权数量 (H)：
+
+$ n_(H)= - frac(Gamma_(P), Gamma_(H)) $
+
+股票数量 (S): 
+
+ $ n_(S)= - (Delta_(P)+ n_(H) Delta_(H)) $
 
 === Gamma Hedging
 

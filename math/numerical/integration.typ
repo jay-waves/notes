@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, sidenote, definition, theorem, proof
 
-#show: template
+#import "../MATH.typ": math-rules, theorem, proof
+#show: math-rules
 
 = 数值积分
 

@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, theorem, proof
 
-#show: template
+#import "../MATH.typ": math-rules, theorem, proof
+#show: math-rules
 
 #let deviation = $abs(X - mu)$
 #let bound = $sigma^2/epsilon^2$

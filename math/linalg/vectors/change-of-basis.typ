@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, definition, theorem
 
-#show: template
+#import "../../MATH.typ": math-rules, definition, theorem
+#show: math-rules
 
 #let basis(e) = $lr((e_1, e_2, dots.h, e_n))$
 #let coords = $vec(k_1, k_2, dots.v, k_n)$

@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, definition, theorem
 
-#show: template
+#import "../../MATH.typ": math-rules, definition, theorem
+#show: math-rules
 
 #let density(z, scale: 1) = $frac(1, scale sqrt(2 pi)) e^(-z^2 / 2)$
 

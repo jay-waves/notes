@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, proof
 
-#show: template
+#import "../MATH.typ": math-rules, proof
+#show: math-rules
 
 #let remainder(n) = $frac(f^((n + 1))(xi), (n + 1)!) (x - a)^(n + 1)$
 

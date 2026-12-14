@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, definition, theorem, proof
 
-#show: template
+#import "../MATH.typ": math-rules, definition, theorem, proof
+#show: math-rules
 #let bmat(..args) = math.mat(delim: "[", ..args)
 
 

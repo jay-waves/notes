@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, sidenote, theorem, proof
 
-#show: template
+#import "../MATH.typ": math-rules, theorem, proof
+#show: math-rules
 
 == 常微分方程的初值问题
 
@@ -107,7 +107,7 @@ Symplectic Euler (辛结构)
 
 == Implicit Integration
 
-(只用于 Simulation)
+只用于 Simulation。
 
 == Appx A
 

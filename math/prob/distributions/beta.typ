@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, theorem, proof
 
-#show: template
+#import "../../MATH.typ": math-rules, theorem, proof
+#show: math-rules
 
 == F(F(X))
 给定随机变量 $X$ 及其连续的严格单调增加的累积分布函数 $F(x)$, 讨论 $F(X)$ 的分布.

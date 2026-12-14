@@ -1,5 +1,5 @@
-#import "@local/ypst-template:0.1.0": template, sidenote, definition, theorem
-#show: template
+#import "../../MATH.typ": math-rules, definition, theorem
+#show: math-rules
 
 #let residual(a, x, b) = $b - a x$
 #let vec(x) = $upright(bold(#x))$
@@ -159,7 +159,7 @@ $ frac(sigma_(i), sigma_(i)^(2)+ lambda^(2)) $
 
 == 求最小二乘解
 
-#sidenote[
+
   设矩阵 $P=A A^dagger$,
 
   因为 $ P^2 = A A^dagger A A^dagger = A A^dagger = P = P^top $
@@ -168,13 +168,10 @@ $ frac(sigma_(i), sigma_(i)^(2)+ lambda^(2)) $
 
   对于 $x^* = A^dagger b$ ，有 $ A x^*= A A^dagger b = P b $
 
-  ，于是，$A x^*$ 是 $b$ 在 $"Col"(A)$ 上的正交投影，
-][
-  直观上，对称矩阵 $P$ 存在正交分解 $P=Q Lambda Q^top$ 。
+  ，于是，$A x^*$ 是 $b$ 在 $"Col"(A)$ 上的正交投影，#footnote[直观上，对称矩阵 $P$ 存在正交分解 $P=Q Lambda Q^top$ 。
   由于幂等性，可知特征值 $lambda^2 = lambda$，因此特征值只有 0 或 1。
 
-  在一组正交基下，$P$ 的作用是保留正方向，删掉其余方向。也就是正交投影。
-]
+  在一组正交基下，$P$ 的作用是保留正方向，删掉其余方向。也就是正交投影。]
 
 == 选取最小范数
 

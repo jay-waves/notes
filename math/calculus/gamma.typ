@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, definition
 
-#show: template
+#import "../MATH.typ": math-rules, definition
+#show: math-rules
 
 #definition(numbering: none)[
     对 $Re(z) > 0$，Gamma 函数定义为

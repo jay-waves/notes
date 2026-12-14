@@ -1,15 +1,12 @@
-#import "@local/ypst-template:0.1.0": template, sidenote, definition, theorem, proof
 #set document(title: [矩阵分解])
-#show: template
+#import "../MATH.typ": math-rules, definition, theorem, proof
+#show: math-rules
 
 #let bmat(..args) = math.mat(delim: "[", ..args)
 
-#sidenote[
-  #image("../../attach/img/math-matrix-world.webp")
-][
-  图片来自 *the Art of Linear Algebra*,
-  翻译版本请见 `../../attach/img/math-matrix-world-zh.webp`
-]
+
+  #image("../../attach/img/math-matrix-world.webp")#footnote[图片来自 *the Art of Linear Algebra*,
+  翻译版本请见 `../../attach/img/math-matrix-world-zh.webp`]
 
 
 = 矩阵分解的类型

@@ -1,6 +1,6 @@
-#import "@local/ypst-template:0.1.0": template, sidenote, definition, theorem, lemma, corollary, proof
 
-#show: template
+#import "../MATH.typ": math-rules, definition, theorem, lemma, corollary, proof
+#show: math-rules
 #let bmat(..args) = math.mat(delim: "[", ..args)
 #let vec(x) = math.upright(math.bold(x))
 
@@ -14,11 +14,8 @@
     矩阵的行秩和列秩分别为行空间和列空间的维数。
 ]
 
-#sidenote[
-    #theorem[矩阵行秩等于列秩。]
-][
-    这里的证明参考了#link("https://zh.wikipedia.org/wiki/线性代数基本定理")[维基百科]。
-]
+
+    #theorem[矩阵行秩等于列秩。]#footnote[这里的证明参考了#link("https://zh.wikipedia.org/wiki/线性代数基本定理")[维基百科]。]
 
 #lemma[
     对于 $m times n$ 矩阵，行秩和列秩均不超过 $min(m, n)$。

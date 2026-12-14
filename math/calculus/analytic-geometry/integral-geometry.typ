@@ -1,6 +1,5 @@
-#import "@local/ypst-template:0.1.0": template, definition
-
-#show: template
+#import "../../MATH.typ": math-rules, definition
+#show: math-rules
 
 == 旋转体体积
 #link("https://www.zhihu.com/question/378070928") ???
