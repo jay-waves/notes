@@ -1,14 +1,24 @@
+
+## 熵率
+
+一般地，对于长度为 $n$ 的信息，每个字的熵为：
+
+$$H_{\text{rate}} = \frac{1}{n} H\left(X_{1 n}\right) = -\frac{1}{n} \sum_{x_{1 n}} p\left(x_{1 n}\right) \cdot \log_2 p\left(x_{1 n}\right)$$
+
+称为熵率 (Entropy Rate)。其中变量 $X_(1n)$ 表示随机变量序列 $(X_1, \dots, X_n)$，
+$x_{1n} = x_1, \dots, x_n$ 或 $x_1^n = (x_1, \dots, x_n)$。
+
 ### 编码
 
-给 $(W_1,W_2,...,W_M)$ 赋予二进制编码 $C_k,quad k=1, 2,dots,M$, 称为*码字*.
+给 $(W_1,W_2,...,W_M)$ 赋予二进制编码 $C_k,\quad k=1, 2,dots,M$, 称为*码字*.
 
-设 $beta_k$ 为 $C_k$ 的长度 (二进制位数), 则*码字平均长度* $R$ 为:
+设 $\beta_k$ 为 $C_k$ 的长度 (二进制位数), 则*码字平均长度* $R$ 为:
 
-$$R = sum^(M)_(k = 1) beta_(k)dot P_(k)(C_(k))$$
+$$R = \sum^M_{k = 1} \beta_k\dot P_k(C_k)$$
 
-**编码效率** $eta = H/R\%$, 其中 H 为信源[熵](entropy.md)
-- 若 $R gt.eq H$, 一定可设计出无失真编码方法.
-- 若 $R gt.double H$, 说明该编码方法效率很低, 占用比特太多.
+**编码效率** $\eta = H/R\%$, 其中 H 为信源[熵](entropy.md)
+- 若 $R >= H$, 一定可设计出无失真编码方法.
+- 若 $R >> H$, 说明该编码方法效率很低, 占用比特太多.
 
 ==香农定理表明: 信息熵是无失真编码的理论极限==
 

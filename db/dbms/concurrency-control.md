@@ -14,14 +14,13 @@ SQL-92:
 1. **Dirty writes**: W1->W2->A1->A2 覆盖未提交写入 (可能 A2 回滚失败)
 2. **Dirty reads**: W1->R2->A1 读取未提交数据
 3. **Non-repeatable reads**: R1->W2->C2->R1 两次读取结果不一致
-4. **phantom read (幻读)**: 同一个事务，两次执行相同范围查询，结果集的记录数量发生变化。（更关注一个集合而不
-    是单次提交). 一般需要给表更大范围加锁。
+4. **phantom read (幻读)**: R1(P)->W2(insert into P)->C2->R1(P). 同一事务，两次查询相同的*范围*， 
+    结果集的数量发生变化。需要用 Range Lock 或 Predicat Locking (谓词锁).
 
 [Berenson, 1995]:
 1. Lost Update R1->R2->W1->C1->W2->C2 后一次写入覆盖前一次写入。
-2. Write skew: 主要见于 MVCC，指两个事务读取相同的数据快照，但是修改不同行。虽然没有发生写写
-    冲突，但是可能违反默写业务约束。
-3. Read skew 两个事务读取了不同时间的数据快照，导致读出的数据彼此不一致
+2. Write skew: R1(x,y)->R2(x,y)->W1(x)->W2(y)->C1->C2. Same snapshot, disjoint writes, joint constraint violated.
+3. Read skew: R1(x)->W2(x)->W2(y)->C2->R1(y). One reader sees related items from different snapshots.
 
 ### 隔离级别 (Isolation Level)
 
@@ -45,25 +44,26 @@ Lost Update [^5] | Y | Y  | N | N
 
 [^5]: Lost updates 不在 SQL-92 定义中，属于后来加上的。这里按 PostgreSQL 的支持来写。
 
-数据库事务的任何隔离级别都不允许 Dirty Write，即必须满足 W1->C1->2 的写入提交顺序。
+数据库事务的任何隔离级别都不允许 Dirty Write，即必须满足 W1->C1->W2 的写入提交顺序。
 如果存在 Dirty Write，数据库事务就不具备 Recoverability.
 
 ### 实现
 
-以 PostgreSQL 为例，各个级别的实现方式：
-- RO (Read Only): 直接不允许修改
-- RU, RC: 每条 SQL 语句获取新快照, MVCC 
-- RR：整个事务使用同一快照 (snapshot isolation, SI)。比 SQL92 定义更强，防御 Phantom 和 Lost updates
-- Serializable: SSI (serializable snapshot isolation), 检测读写依赖
-
 常见数据库：默认都禁止 Dirty Write 和 Dirty Read 
-- PostgreSQL 默认 RC ，用 MVCC + Locking 实现。
-    - 可以配置为 SSI，RR 。
+- PostgreSQL 默认 RC 级别，无 RU 级别。
+    - psql RC 级别，MVCC + Snapshot
+    - psql RR 级别，MVCC + Snapshot Isolation (SI)
+    - psql Serializable 级别，MVCC + SSI 冲突检测 (检测读写依赖)
 - InnoDB 默认 RR ，用 MVCC + Locking 实现
-- DuckDB 默认用 SI ，用 MVCC + OCC 实现。但不保证 Write skew，也就是并非 serializable)
+- DuckDB 默认用 SI ，用 MVCC + OCC 实现。OCC 让执行尽可能并发，写入发生冲突时回滚，避免 Dirty Write。
+    但不保证 Write skew，也就是并非 serializable
+
+Psql RR 级别比 SQL92 定义更强，防御 Phantom 和 Lost updates.
 
 PostgreSQL SSI 模式通过 Write-Write Conflict 检测 Lost Update, 通过 Write-Read Conflict 
 检测 Write Skew.
+
+详见 ./mvcc.md
 
 ## TX Schedules
 
@@ -90,7 +90,7 @@ PostgreSQL SSI 模式通过 Write-Write Conflict 检测 Lost Update, 通过 Writ
 
 ### Serial Schedule
 
-ont transaction at a time.
+ont transaction at a time. (完全串行调度，不交错执行)
 
 ### Serializable Schedule
 
@@ -107,7 +107,8 @@ T1: R1(X), W1(Y=1)
 T2: R2(Y), W2(X=2)
 ```
 
-属于 View Serializable，但是不属于 Conlict Serilizable:
+属于 View Serializable，但是不属于 Conlict Serilizable: 最终写入者都是 W1，与串行调度 T2->T1 等价。
+但是由于同时存在 T1->T2 写写依赖，所以 Dependency Graph 存在环，不是 Conflict Serializable
 ```
 T1: W1(X=1) -------- W1(X=3)
 T2:       W2(X=2)
@@ -122,10 +123,18 @@ S is conflict serializable if:
     Every pair of conflicting actions in S and some serial schedule is ordered the same way
 
 Conflict serializable 的优势是有一种简单的判定算法：Dependency Graph.
+另一种方法是使用 [2PL](./lock-based-cc.md) ，可以保证 Conflict Serializable，不过不保证 Recoverable。
+使用 Strict 2PL 来保证 Recoverable 和 Cascadeless。
+
+RW, WW, WR 定义一条冲突边 T1->T2, 然后检查 #TODO
 
 ### Recovery Schedule
 
+对于数据 X，如果有顺序 W1->R2, 那么 Recoverable 必须有 C1->C2. 即 W1->R2->C1->C2
+
 ### Cascadeless Schedule
+
+Cascadeless 必须有 W1->C1->R2. 可知: $$Cascadelss \subsetneq Recoverable$$
 
 ```
 T1: W(X)

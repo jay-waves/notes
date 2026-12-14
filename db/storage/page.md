@@ -7,6 +7,7 @@
         - Records (variable length)
             - Null bitmap. used to mark `NULL`
 
+`Record ID = (Page ID, Slot ID)`
 
 ```
 +----------------------------------+

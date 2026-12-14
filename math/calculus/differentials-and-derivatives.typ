@@ -19,7 +19,7 @@
 
 $ f(x) - f(x_0) = f'(x_0) ( x - x_0 ) + o(x - x_0) $
 
-$ d y = f'(x_0) ( x - x_0 ) = A(x - x_0) $
+$ dif y = f'(x_0) ( x - x_0 ) = A(x - x_0) $
 
 英文教材中常说 ” 可微 ” 而不是 ” 可导 ", 中文习惯说" 可导 “, 单变量函数中可导=可微.
 
@@ -76,30 +76,50 @@ $ lim_(x arrow.r 0) x sin(1/x) = 0 $
 
 == 一元函数
 
-#sidenote[
-  左右极限存在且相等, 说明函数在该点#strong[极限存在]: $ lim_(x arrow.r a^(+)) f(x) = lim_(x arrow.r a^(-)) f(x) $
-][
-  图示见 `./differentials-and-derivatices.md`
-]
+左右极限存在且相等, 说明函数在该点*极限存在*: $ lim_(x arrow.r a^(+)) f(x) = lim_(x arrow.r a^(-)) f(x) $
 
-左右极限存在且等于该点定义值, 说明函数在该点局部#strong[连续]: $ lim_(x arrow.r a^(+)) f(x) = lim_(x arrow.r a^(-)) f(x) = f(a) $
+```
+  可微（可导）
+       │
+       ▼
+     连续
+       │
+       ▼
+   极限存在
+```
 
-左右导数存在且相等, 说明函数在该点局部#strong[可导]: $ f'_+(a) = f'_-(a) $.
+左右极限存在且等于该点定义值, 说明函数在该点局部*连续*: $ lim_(x arrow.r a^(+)) f(x) = lim_(x arrow.r a^(-)) f(x) = f(a) $
+
+左右导数存在且相等, 说明函数在该点局部*可导*: $ f'_+(a) = f'_-(a) $.
 
 == 多元函数
 
-#sidenote[
-  对于多元函数, 偏导存在是指 $x$ 和 $y$ 坐标轴方向上分别可导, 由于不关心其他方向, 因此偏导可能不连续.
-][
-  图示见 `./differentials-and-derivatices.md`
-]
+对于多元函数, 偏导存在是指 $x$ 和 $y$ 坐标轴方向上分别可导, 由于不关心其他方向, 因此偏导可能不连续.
 
-#strong[若二阶偏导 $frac(partial^2 z, partial x partial y)$, $frac(partial^2 z, partial y partial x)$ 都在区域 D 内连续, 则] $ frac(partial^2 z, partial x partial y) = frac(partial^2 z, partial y partial x) $
+```
+   偏导数连续
+       │
+       ▼
+      可微
+       │
+       ├──────────┐
+       ▼          ▼
+      连续     可导（偏导数存在）
+       │
+       ▼
+    极限存在
+```
 
-#strong[若 $f(x , y)$ 光滑 (偏导连续), 则] $ frac(partial, partial x) integral_v^u f(x , y) thin d y = integral_v^u frac(partial f(x , y), partial x) thin d y $
+若二阶偏导 $frac(partial^2 z, partial x partial y)$, $frac(partial^2 z, partial y partial x)$ 都在区域 D 内连续, 则 
+
+$ frac(partial^2 z, partial x partial y) = frac(partial^2 z, partial y partial x) $
+
+若 $f(x , y)$ 光滑 (偏导连续), 则
+
+$ frac(partial, partial x) integral_v^u f(x , y) thin dif y = integral_v^u frac(partial f(x , y), partial x) thin dif y $
 
 = 隐函数存在定理
-#theorem(numbering: none)[
+
     若 $F$ 在 $(x_0, y_0)$ 附近连续可微，且 $F(x_0, y_0) = 0$、$F'_y(x_0, y_0) != 0$，
     则方程在该点附近唯一确定连续可微的隐函数 $y = f(x)$。
 
@@ -112,4 +132,3 @@ $ lim_(x arrow.r 0) x sin(1/x) = 0 $
     则局部唯一确定 $z = f(x, y)$，且
 
     $ cases(frac(partial z, partial x) = -frac(F'_x, F'_z), frac(partial z, partial y) = -frac(F'_y, F'_z)). $
-]

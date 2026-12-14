@@ -1,4 +1,22 @@
 
+## Sound processing
+
+音频编码主要分两种
+* 时域幅度编码 (PCM), 主要用于麦克风设备和 WAV、AIFF 等无损音频格式。
+    延迟低，算法简单，量化后的数据可以无损存储。
+* 频域编码，主要用于 MP3, AAC 等有损格式、以及网络语音通信应用。
+    利用人耳的听觉掩蔽效应，进行数据压缩。
+
+```
+Sound Pressure --> Diaphragm Vibration --> Electrical Signal --> Preamplifier
+                                                                  |
+                                                                  |
++-----------------------------------------------------------------+
+|
+v
+Anti-aliasing Filter --> Sampling --> Quantization --> PCM Encoding
+```
+
 ## Acoustics
 
 Sound is a mechanical wave produced by vibrations. 可以理解为多个连在一起的弹簧弹簧，声压是振幅，

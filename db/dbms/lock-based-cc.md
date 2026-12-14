@@ -13,7 +13,9 @@
 2PL 要求事务在请求不到锁时，要么等待，要么退出。一旦考虑释放已有锁，就不能再获取新锁。
 **2PL 可以保证事务之间不会有循环依赖，因此保证了 Conflict Serializable**
 
-2PL 可能发生死锁。因此需要死锁检测和终止算法。 [^4]
+2PL 可能发生死锁。因此需要死锁检测和终止算法。 [^4] 
+
+2PL 是针对一个事务 T 而言，不是说不同事务的 Lock Unlock 不能交叉。
 
 [^4]: 这里没有实现死锁检测。详见 algo/concurrency/deadlock.md
 
@@ -90,6 +92,17 @@ T1: Abort
 T2: Abort         // 被迫跟着回滚
 ```
 
+### 2PL for Isolation Level 
+
+| level | S Lock | X Lock |
+|-----|--------|----------|
+RU | no S | long X 
+RC | short S | long X 
+RR | long S | long X
+Serializable | long S + predict lock | long X
+
+这里 long 的意思是持有至事务结束(commit or rollback)。long X 可以避免 Dirty Read
+
 ## 意向锁
 
 加锁粒度树: 加锁粒度越细, 系统并发性越高, 但效率越低 (开销越大). 意向锁主要存在于 DBMS 内部。
@@ -119,10 +132,6 @@ T2: Abort         // 被迫跟着回滚
 | SIX                   | N   | N   | Y   | N   | N    |
 
 锁强度: $X>SIX> S\simeq IX >IS$
-
-## 乐观锁与悲观锁
-
-version 字段
 
 ## Explicting lock 
 

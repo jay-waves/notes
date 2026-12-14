@@ -1,4 +1,8 @@
+#import "@local/ypst-template:0.1.0": template
 #import "@preview/physica:0.9.8": *
+
+#show: template
+
 
 Glossary:
 - Deformation 形变 （物体形状）
@@ -29,13 +33,6 @@ Initilization --> Force --> Time integration --> Constraints & Collision --> Ren
   caption: "cornell2023, Cloth Simluation"
 )
 
-== Deformation gradient
-
-- Transfomation
-- Rotation 
-- Scaling 
-- 
-
 Robot sknning:
 
 #figure(
@@ -65,7 +62,7 @@ $ rho frac(partial^(2) vb(u), partial t^(2)) = nabla dot vb(sigma) + rho vb(b) $
 Postion-based 方法直接通过“约束”来修正位置；传统方法则按力学方式计算力、速度、位置。
 对比而言，Position-based 数值稳定性更好，适合动画模拟。但细节会失真。
 
-== Distance Constraint
+== Distance Constraint (Rod constraint)
 
 
 #figure(

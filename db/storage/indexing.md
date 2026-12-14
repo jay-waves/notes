@@ -17,6 +17,11 @@ GIN | 倒排索引。用于包含关系
 GiST / SP-GiST | 范围关系、相似度
 GRIN | 轻量摘要（统计数据）
 
+索引的使用方式：
+* Full scan
+* Index Scan (B-tree)
+* Bitmap Index Scan: 先通过索引收集符合条件的行的位置，再批量读取
+
 ## Clusted Index (聚簇索引)
 
 MySQL InnoDB 持续维护聚簇索引，写入时位数数据顺序 (sorted)

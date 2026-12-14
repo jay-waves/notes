@@ -15,6 +15,13 @@
 - 点光源（_Point Light_）：光从一个点向四面八方发射。
 - 聚光灯（_Spot Light_）：光只超一个方向的锥形范围发射。
 
+# 光的计量单位
+
+* lm (luminous flux, 光通量)
+* cd (luminous intensity, 发光强度、坎德拉) 光源在某个方向有多强
+* lx (illuminance, 照度) 表面实际接受了多少光
+* nit (luminance, 亮度、尼特, cd/m^2) 一个表面从其他方向看有多亮
+
 ### TODO: 图像亮度感受
 
 ## 亮度的感受

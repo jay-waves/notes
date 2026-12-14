@@ -24,6 +24,12 @@ ordered list:
 + item1 
 + item2 
 
+#let note1 = [this is text]
+#footnote(note1)
+
+#let TODO = none
+#TODO
+
 == 命令/宏
 
 typst 中使用 `#` 前缀来标记命令（表达式）。

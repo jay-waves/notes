@@ -97,7 +97,9 @@ setbit 20260301 1333 1
 
 ### HyperLogLog 
 
-一种概率性结构，用极小的内存估算元素数量。主要用于可忍受一定误差的统计。
+一种概率性结构，用极小的内存和较小概率误差**估算元素数量**。
+
+详见 [db/storage/HyperLogLog](../storage/hyperloglog.md)
 
 ## Redis 的对象模型
 

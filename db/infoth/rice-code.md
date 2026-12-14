@@ -1,6 +1,3 @@
----
-math-engine: mathjax
----
 
 里德-所罗门编码 (RS Codes, Reed-Solomon Codes) 是一种前向错误更正的信道编码. 里所码是非二进制码 (符号级纠删码), 并且是最大距离可分码 ($MDS$), 具有最佳的错误检测和纠正能力.
 

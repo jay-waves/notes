@@ -68,7 +68,7 @@ $$\min_w
 
 在视频中，进一步引入相机投影 (Camera Projection) $\Pi$ 和姿态 $R, p$ :
 
-$$\min_w \left\| \Pi(R\times H(x_0+Bw)+p)-u \right\|^2 + \lambda\|w-w_{\mathrm{prev}}\|^2$$
+$$\min_w \left\| \Pi(R\times H(x_0+Bw)+p)-y \right\|^2 + \lambda\|w-w_{\mathrm{prev}}\|^2$$
 
 ## Eigenfaces (特征脸)
 
@@ -135,7 +135,7 @@ Polarzier 在光源前面放置，Analyzer 在相机前面放置。
 
 $$I_{\parallel}=I_d+I_s,\quad I_\perp \approx l_d$$
 
-于是： $I_s \approx I_\parallel - I_perp$
+于是： $I_s \approx I_\parallel - I_\perp$
 
 ### Position-Normal Fusion 
 

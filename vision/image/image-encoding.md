@@ -45,7 +45,7 @@ $$e_n \to Q(e_n)$$
 
 ### 预测
 
-#### DPCM (插值脉冲编码调制)
+#### DPCM (插值脉冲编码调制, D... Pulse Code Modulation) 
 
 不直接编码原像素 $x_n$ ，而是编码残差 (Residual) $e_n = x_n - \hat{x}_n$ 
 
@@ -59,6 +59,15 @@ H(X_n|X_{n-1})\ll H(X_n)
 
 所以残差的熵更低，占用的信息更低（比特数更少）
 
+#### G.711 (u-law, A-law)
+
+核心思想是，大小信号混杂时，给小信号分配更多量化等级来确保精度，给大信号更少的量化等级来提高压缩率。[^1]
+
+[^1]: G.711 和 DPCM 可以用于图像编码，也可以用于电话语音编码。
+
+* u-law 用对数量化
+* A-law 分段线性量化
+
 ### JPEG 格式
 
 联合图像专家组 (Joint Photographic Experts Group, JPEG), 1993, 文件后缀为 `.jpg`
@@ -68,7 +77,7 @@ H(X_n|X_{n-1})\ll H(X_n)
                               |               |
                               V               V
 源图像数据   ->   图像变换  -> 　量化器   ->    熵编码器 -> 压缩后数据
-(RGB -> YCbCr)     (DCT)    (Zigzag -> DC/AC)    (Huffman)
+(RGB -> Y'CbCr)     (DCT)    (Zigzag -> DC/AC)    (Huffman)
 ```
 
 
@@ -77,10 +86,32 @@ H(X_n|X_{n-1})\ll H(X_n)
     <figcaption>Source: <a href="https://www.slideserve.com/giacomo-allen/lossy-image-compression-a-quick-tour-of-jpeg-coding-standard">Giacomo Allen</a></figcaption>
 </figure>
 
+- 色度 (sub samplechroma) 采样，如  `4:2:0` 
 - 使用 $8\times 8$ DCT 变换
 - 使用量化表对 64 个DCT 系数进行线性量化，对于每个 $8\times 8$ DCT 块：
     - 对于零频率分量 $F(0,0)$ ，称其为 DC (Direct Current)，代表了图像平均亮度（能量最大）
     - 对于非零频率 $F(i,j)$ ，称其为 AC (Alternative Current)，一般是纹理、边缘、细节，可以大量舍弃
-    - DC 和 AC 的编码方式有区别
+    - DC 用 DPCM 编码，AC 用 RLE 编码
 - 最后进行 Huffman 编码。
 
+其中的有损环节：Y'CbCr 后，可选*色度采样*步骤；DC/AC 量化步骤。
+
+chroma subsample:
+
+<img src="../../attach/img/img-chroma-subsample.webp" width=25%>
+
+Quantize: 8x8 系数矩阵 $F$ 以及同样大小的量化表 $Q$, 量化表可以按需调整
+
+$$F_q(u,v)=round\left(\frac{F(u,v)}{Q(u,v)}\right)$$
+
+zigzag scan: 将 8x8 矩阵变为一维数组，同时高频分量（左上角）靠前
+
+<img src="../../attach/img/img-zigzag.webp" width=50%>
+
+### PNG 格式
+
+直接用差分编码。
+
+```
+RGB/A --> Scanline Filtering --> DEFLATE (LZ77, Huffman) --> PNG Chunks
+```

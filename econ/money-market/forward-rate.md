@@ -34,8 +34,17 @@ Forward Rate 有**三种重要衍生品**：
 
 $$settlement_{T_1} = N \alpha (L-K)\cdot D(T_1, T_2) =  N \alpha \frac{L - K}{1 + L \alpha}$$
 
-Buy FRA -> pay fixed, receive floating -> expect i $\uparrow$  
-Sell FRA -> receive fixed, pay floating -> expect i $\downarrow$
+Long (bug) FRA, --> Pay fixed, Receive floating, --> Expect R $\uparrow$.
+
+### FRA arbitrage
+
+FRA bid / offer
+- Dealer A 3x6 FRA:  5.0% / 5.1%
+- Dealer B 3x6 FRA:  5.3% / 5.4%
+
+Buy A, pay fixed 5.1%, receive floating R. Buy B, receive fixed 5.3%, pay floating R.
+
+arbitrage = R - 5.1% + 5.3% - R = 0.2%
 
 ### FRA Strip
 
@@ -43,16 +52,17 @@ Sell FRA -> receive fixed, pay floating -> expect i $\downarrow$
 
 ## SIRF ([Short-term] Interest Rate Futures, 利率期货)
 
-短期利率期货通常采用： Futures Price = 100 - Interest Rate. [^1]
+短期利率期货通常采用： Futures Price = 100 - Interest Rate (bp). [^1] 在交易所中，通过买卖 IRF 合约
+来锁定未来利率，盈亏则每日结算 (Mark-to-Market)，在 Future 到期时，参考届时市场利率决定。
 
-[^1]: 例子见 [Appendix A](#sirf-example)
+[^1]: 例子见 [Appendix A](#sirf-example). bp (basic point) 就是 0.01% 
 
-也就是说，做空期货 (Short IRF)，等于做多利率 (Long FRA)：
+也就是说，做空期货 (Short IRF)，等于做多利率 (Long FRA)。
 
 Buy Futures -> expect Future Price $\uparrow$ -> i $\downarrow$ (effectively = sell FRA)  
 Sell Futures -> expect Future Price $\downarrow$ -> i $\uparrow$ (effectively = buy FRA)
 
-BPV (Basis point value) 就是指 1bp 所对应的价值，对应利率为 $0.01\% = 10^{-4}$ 。
+BPV (BP value) 就是指 1bp 所对应的价值。
 假设计息比例 $\alpha$ ，名义本金 (Notional) $N$。使用简单利息 $\text{Interest} = N\alpha \times R$
 ，那么利率每上升 $1 bp$，需要额外付出的利息就是 Spot BPV。
 
@@ -64,7 +74,7 @@ $$n \approx \frac{\text{Spot BPV}}{\text{Futures BPV}}\quad \text{Spot BPV} = N 
 
 ## IRS (Interst rate swap, 利率互换, 利率掉期)
 
-IRS 可以认为是多期利率互换 (FRA $\times$ N) , 和 FRA 主要区别是持续次数和覆盖时间。
+IRS 就是多期利率互换 (FRA $\times$ N) , 多个 FRA 进行 Strip 就可以组合出 IRS。
 
 Swap 有两个 Legs。同币种的 IRS 一般只考虑利息不考虑本金。以收浮动、付固定为例：
 * Fixed leg 按合同固定利率 $K$ 付息 $N K \alpha_i$ 
